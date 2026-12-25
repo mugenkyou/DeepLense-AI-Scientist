@@ -87,7 +87,7 @@ def test_a_population_that_is_not_a_line_is_refused():
 torch = pytest.importorskip("torch")
 import analyse  # noqa: E402
 import score  # noqa: E402
-from common import SHAPE, load_ridge, radial_bins, ridge_scores  # noqa: E402,F401
+from common import SHAPE, radial_bins, ridge_scores  # noqa: E402
 
 
 class TinyNet:

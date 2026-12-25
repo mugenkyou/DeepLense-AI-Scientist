@@ -66,7 +66,7 @@ def main():
         result[key] = max(result[key], value)
     ring = np.exp(2j * np.pi * (np.arange(20000) + 0.5) / 20000)
     for g in GROUPS:
-        streams, lenses, pop, info = render.build_group(g, namespace)
+        streams, lenses, pop, _ = render.build_group(g, namespace)
         image = saved[ids.index(g)].astype(float)
         added = image[at["orig"]] - image[at["twin"]]
         for k, (t, z) in pop.items():
