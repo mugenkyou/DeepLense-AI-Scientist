@@ -1,0 +1,15 @@
+protocol aaf47b01c5d689f0e9d24a684ba447459919fe1c9d90d47c8955e2d29f443f43
+Thu, Dec 24, 2026  9:02:00 PM
+groups 0 to 9
+groups 10 to 19
+groups 20 to 29
+groups 30 to 39
+groups 40 to 49
+groups 50 to 59
+groups 60 to 69
+groups 70 to 79
+groups 80 to 89
+groups 90 to 99
+17600 rows
+exit 0
+Thu, Dec 24, 2026  9:05:23 PM

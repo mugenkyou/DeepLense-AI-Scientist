@@ -1,0 +1,67 @@
+{
+ "phase 1 files changed": {
+  "value": 0.0,
+  "limit": 0,
+  "ok": true
+ },
+ "phase 1 work files changed": {
+  "value": 0.0,
+  "limit": 0,
+  "ok": true
+ },
+ "checkpoint hashes wrong": {
+  "value": 0.0,
+  "limit": 0,
+  "ok": true
+ },
+ "twin radius, max error in arcsec": {
+  "value": 2.220446049250313e-16,
+  "limit": 1e-09,
+  "ok": true
+ },
+ "twin with substructure, other source, shear or host shape": {
+  "value": 0.0,
+  "limit": 0,
+  "ok": true
+ },
+ "end-point margins against Phase 1 logits": {
+  "value": 0.002286116027832019,
+  "limit": 0.005,
+  "ok": true
+ },
+ "headline metric, separate code": {
+  "value": 4.994517491141437e-06,
+  "limit": 1e-05,
+  "ok": true
+ },
+ "float64 CPU loop, group 92 axion_ring_matched noise": {
+  "value": 0.0008390726797568603,
+  "limit": 0.02,
+  "ok": true
+ },
+ "1,024 steps, group 92 axion_ring_matched noise, relative L1": {
+  "value": 0.0027340787928551435,
+  "limit": 0.05,
+  "ok": true
+ },
+ "1,024 steps, group 92 axion_ring_matched noise, gap in logits": {
+  "value": 0.005570582658791068,
+  "limit": 0.05,
+  "ok": true
+ },
+ "float64 CPU loop, group 52 cdm_nominal twin": {
+  "value": 0.0008182818956769283,
+  "limit": 0.02,
+  "ok": true
+ },
+ "1,024 steps, group 52 cdm_nominal twin, relative L1": {
+  "value": 0.0008481018012389541,
+  "limit": 0.05,
+  "ok": true
+ },
+ "1,024 steps, group 52 cdm_nominal twin, gap in logits": {
+  "value": 0.0015626237640087304,
+  "limit": 0.05,
+  "ok": true
+ }
+}

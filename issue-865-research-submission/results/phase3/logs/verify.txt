@@ -1,0 +1,42 @@
+{
+ "checks": {
+  "protocol_and_scripts_frozen": true,
+  "phase1_and_phase2_files_unchanged": true,
+  "old_renders_reproduced_exactly": true,
+  "all_groups_present": true,
+  "renders_finite": true,
+  "ring_matched_to_1e-6_arcsec": true,
+  "ring_totals_kept": true,
+  "no_image_seen_before": true,
+  "no_lens_seen_before": true,
+  "cpu_run_complete": true,
+  "class_order": true,
+  "checkpoints_and_margins_float64": true,
+  "angular_same_on_cpu": true,
+  "arrangement_same_on_cpu": true,
+  "angular_recomputed": true,
+  "arrangement_recomputed": true,
+  "ridge_zero": true,
+  "no_missing_values": true,
+  "no_shared_seeds": true
+ },
+ "numbers": {
+  "regression_groups": 110,
+  "repeated_images_within_a_group": 20,
+  "failed_renders": 0,
+  "max_ring_total_error_counts": 2.5508484213787597e-12,
+  "max_ring_residual_arcsec": 4.440892098500626e-16,
+  "nearest_old_lens_in_sd": 0.11000556184726644,
+  "mean_share_of_pixels_below_-0.5_counts_axion": 0.016815466666666674,
+  "mean_share_of_pixels_below_-0.5_counts_rings": 0.01464120000000003,
+  "max_difference_cpu_float32_float64": 6.9845696963888315e-06,
+  "max_difference_gpu_cpu_per_value": 0.009099999999999664,
+  "angular_draw0_cpu": 0.2512036905596,
+  "angular_draw0_gpu": 0.251179865254,
+  "angular_max_seed_shift_gpu_cpu": 0.0001038309700000517,
+  "arrangement_draw0_cpu": -0.026712838767627995,
+  "arrangement_draw0_gpu": -0.0267998271708,
+  "arrangement_max_seed_shift_gpu_cpu": 0.00014343767140000824,
+  "ridge_max_abs_angular": 0.0
+ }
+}

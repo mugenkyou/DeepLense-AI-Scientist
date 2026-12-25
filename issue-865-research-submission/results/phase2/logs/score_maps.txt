@@ -1,0 +1,15 @@
+twin_ig_random_seed0.npz
+twin_ig_random_seed1.npz
+twin_ig_random_seed2.npz
+twin_ig_random_seed3.npz
+twin_ig_random_seed4.npz
+twin_ig_trained_seed0.npz
+twin_ig_trained_seed1.npz
+twin_ig_trained_seed2.npz
+twin_ig_trained_seed3.npz
+twin_ig_trained_seed4.npz
+6156 map rows
+
+real	0m55.652s
+user	0m0.000s
+sys	0m0.062s

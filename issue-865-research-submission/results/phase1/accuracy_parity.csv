@@ -1,0 +1,13 @@
+model,seed,condition,accuracy,published
+trained,0,nominal,0.836667,0.836667
+trained,0,ring_matched,0.343333,0.343333
+trained,1,nominal,0.67,0.67
+trained,1,ring_matched,0.336667,0.336667
+trained,2,nominal,0.793333,0.793333
+trained,2,ring_matched,0.346667,0.346667
+trained,3,nominal,0.746667,0.746667
+trained,3,ring_matched,0.333333,0.333333
+trained,4,nominal,0.803333,0.803333
+trained,4,ring_matched,0.37,0.37
+radial_baseline,,nominal,0.756667,0.756667
+radial_baseline,,ring_matched,0.42,0.42

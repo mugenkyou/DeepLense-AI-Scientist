@@ -1,0 +1,4 @@
+rendered 10 groups in 1 files
+rendered 1000 groups in 100 files
+rendered 200 groups in 20 files
+done

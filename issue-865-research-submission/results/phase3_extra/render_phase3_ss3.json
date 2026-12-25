@@ -1,0 +1,16 @@
+{
+ "namespace": [
+  360,
+  865
+ ],
+ "groups": 200,
+ "packages": {
+  "deeplensesim": "0.1",
+  "numpy": "1.26.4",
+  "lenstronomy": "1.9.2",
+  "astropy": "5.3.4",
+  "pyHalo": "0.1.0",
+  "lens_sha256": "ef006070f99f57615601b9ff0bf87a659e8bc67b2b82ba7557b969019c4efc74"
+ },
+ "supersampling": 3
+}

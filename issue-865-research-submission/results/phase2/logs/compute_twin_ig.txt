@@ -1,0 +1,14 @@
+protocol aaf47b01c5d689f0e9d24a684ba447459919fe1c9d90d47c8955e2d29f443f43
+Thu, Dec 24, 2026  9:05:24 PM
+twin_ig_trained_seed0.npz: 324 maps in 286 s, max |gap| 0.079
+twin_ig_trained_seed1.npz: 324 maps in 285 s, max |gap| 0.058
+twin_ig_trained_seed2.npz: 324 maps in 284 s, max |gap| 0.039
+twin_ig_trained_seed3.npz: 324 maps in 284 s, max |gap| 0.060
+twin_ig_trained_seed4.npz: 324 maps in 284 s, max |gap| 0.087
+twin_ig_random_seed0.npz: 324 maps in 284 s, max |gap| 0.000
+twin_ig_random_seed1.npz: 324 maps in 284 s, max |gap| 0.000
+twin_ig_random_seed2.npz: 324 maps in 284 s, max |gap| 0.000
+twin_ig_random_seed3.npz: 324 maps in 284 s, max |gap| 0.000
+twin_ig_random_seed4.npz: 324 maps in 284 s, max |gap| 0.000
+exit 0
+Thu, Dec 24, 2026  9:52:58 PM
