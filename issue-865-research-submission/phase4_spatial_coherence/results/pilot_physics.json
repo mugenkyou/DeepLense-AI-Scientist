@@ -1,0 +1,30 @@
+{
+ "groups": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "point_arms_vs_stock": 6.3921379728844e-07,
+ "classes_vs_simulator": 6.312126301054485e-07,
+ "smear_vs_phase3": 6.287209978491981e-07,
+ "quad_vs_circles": 3.001675352181716e-06,
+ "mean_radial_deflection": 8.827203236772126e-16,
+ "noise": {
+  "mean_ratio": 1.0002664037417366,
+  "variance_ratio": 0.9958648556089251,
+  "dark_mean": [
+   12.040316717408098,
+   12.053331212795928
+  ],
+  "dark_variance": [
+   182.166907008881,
+   182.4568823212816
+  ]
+ },
+ "new_seeds": 640,
+ "expected_seeds": 640,
+ "shared_seeds": 0
+}
