@@ -16,8 +16,10 @@ A vortex smeared into circles gives almost the same response as the real one (+0
 split was made after seeing the results). Part of that response may come from the heavier host of the smooth
 lens (see Limits).
 
-The pre-set robustness check **was not met**: two of its six comparisons did not clearly agree. Under
-the frozen rules this does not change the answer, because the main change is already too small.
+The pre-set robustness check **was not met**: two of its six comparisons did not clearly agree. Two rows
+of the protocol's answer table then apply, one giving "no" and one "inconclusive". We report "no", because
+both intervals lie inside ±0.1. Only the sign of the change is open (see
+[Which row of the answer table applies](#which-row-of-the-answer-table-applies)).
 
 This is a statement about the average. Single lenses do move, typically by about 0.12 logits, but
 they move just as much per unit of image change when the intact line is only turned to a new
@@ -110,8 +112,29 @@ The protocol called the main result robust only if all six of these agreed with 
 | Independent | Both intervals exclude 0, same sign | **No**, the seed interval reaches −0.001 |
 | Noiseless images | Both intervals exclude 0, same sign | **No**, +0.006, both intervals include 0 |
 
-So the small positive change should not be treated as an established effect. The answer stays "no",
-because the frozen table gives "no" for any small effect, robust or not.
+So the small positive change should not be treated as an established effect.
+
+#### Which row of the answer table applies
+
+*Added on 27 December 2026, after [maintainer review](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8101599264).
+No number, verdict or frozen file was changed.*
+
+A small effect that is not robust fits two rows of the answer table in [`PROTOCOL.md`](PROTOCOL.md):
+
+| Row | Answer |
+|---|---|
+| No meaningful effect, or small effect | no |
+| Inconclusive, or not robust | inconclusive |
+
+The protocol does not say which row comes first. This report uses the first, for two reasons:
+
+- The analysis code frozen with the protocol (`decide` in [`scripts/analyse.py`](scripts/analyse.py)) checks that row
+  first, so "no" is the answer it returned. The order was set before scoring (the time is self-attested, see Limits).
+- The question was whether the change reaches 0.1 logits. Both intervals, [0.017, 0.037] over lenses and
+  [0.004, 0.050] over seeds, lie inside ±0.1, so the size is settled under either row.
+
+What remains uncertain is the **sign** of the change, not whether it reaches the preset limit. A reader who prefers the
+second row should take "inconclusive" to mean only that.
 
 ### Other scores for the main test
 
@@ -250,5 +273,17 @@ axion score. This agrees with Phase 3, and does so on lenses where the CNNs do p
 these five networks, there is no evidence that the line-like arrangement is what drives the axion
 prediction.
 
-**Suggested next step:** compare the real with the smeared vortex on new lenses for other trained
-architectures, with the analysis fixed beforehand. No training is needed.
+## Possible future work
+
+The question is answered for these five networks, and more versions of the same test are not planned. The
+[maintainer review](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8101599264)
+suggested separate questions for later. None of them is needed to complete #865.
+
+1. **Other architectures.** Compare the real with the smeared vortex as the one primary contrast. No training is needed
+   where suitable checkpoints exist.
+2. **What the −0.689 is made of.** Use a smooth twin that matches the radial light profile as closely as the Einstein
+   radius. This would test whether the CNNs respond to substructure or mostly to mass and radial light.
+3. **The direction pattern.** If the exploratory result above is tested, give the shear a random angle, so that it no
+   longer shares an axis with the pixel grid.
+
+Any new run needs new lenses, and its protocol posted on the issue before scoring.

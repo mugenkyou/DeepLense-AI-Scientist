@@ -13,7 +13,10 @@ the CNNs do call axion, and keeps the points.
 **Result.** On the 778 lenses with a vortex half-length of at least 0.5″, the axion log-odds change by **+0.027**
 ([0.017, 0.037] over lenses, [0.004, 0.050] over training seeds). Recognising the line would lower them. The frozen verdict is
 "small effect", below the preset limit of 0.1, and the frozen answer is **no**: breaking up the arrangement does not
-change predictions meaningfully. Replacing the vortex with a smooth lens of the same Einstein radius changes them by −0.689.
+change predictions meaningfully. Because the effect is also not robust, a second row of the protocol's table would say
+"inconclusive"; the size is below 0.1 either way, and only the sign is open
+([explanation](REPORT.md#which-row-of-the-answer-table-applies)). Replacing the vortex with a smooth lens of the same
+Einstein radius changes them by −0.689.
 
 ![Main result](figures/primary_result.png)
 
