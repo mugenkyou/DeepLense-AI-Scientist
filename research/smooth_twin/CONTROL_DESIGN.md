@@ -48,3 +48,14 @@ If several candidates pass, the one with the fewest free parameters is used. If 
 Substructure changes the light in every ring, not only its angular pattern. A control with the same radial light must
 therefore have a slightly different radial mass profile, and the reverse. `smear` fixes the mass, `annuli` fixes the light.
 A network that gives the same answer against both is not sensitive to that choice.
+
+---
+
+## Revision 2, written after the first pilot and before the second
+
+First pilot (`[360, 8680]`, 18 long lenses): **no candidate passed.** Best was `annuli`, with a median ring S/N of 2.5 against
+a limit of 1. A follow-up fit showed that 9 annuli cannot do better, and that 18 can (0.16), but with negative mass in places.
+
+One new candidate, `positive`: 18 annuli, with the total surface density held at or above 5% of the host's by a penalty.
+Same light fit, same Einstein radius, 17 free parameters. **The criteria are unchanged.** It is judged on 48 new lenses,
+`[360, 8681]`. This is the last revision in this round: if it fails, no new control is proposed.

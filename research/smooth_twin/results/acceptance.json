@@ -1,0 +1,67 @@
+{
+ "n_pilot": 48,
+ "n_failed": 0,
+ "n_long": 18,
+ "controls": {
+  "twin": {
+   "ring_snr_median": 5.20020756157284,
+   "ring_snr_p90": 8.229979468448004,
+   "pixel_snr_median": 15.411732680402466,
+   "light_error_p90": 0.027135382909849383,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": false,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  },
+  "smear": {
+   "ring_snr_median": 3.623024417984194,
+   "ring_snr_p90": 6.537568151114366,
+   "pixel_snr_median": 15.093185924694314,
+   "light_error_p90": 0.009072766789123258,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": false,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  },
+  "slope": {
+   "ring_snr_median": 4.078780443129084,
+   "ring_snr_p90": 6.1578813394514755,
+   "pixel_snr_median": 15.182884387029507,
+   "light_error_p90": 0.004215400192554886,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": true,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  },
+  "annuli": {
+   "ring_snr_median": 2.51096688698052,
+   "ring_snr_p90": 4.799402748970565,
+   "pixel_snr_median": 14.599341107742646,
+   "light_error_p90": 0.004688392331535451,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": true,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  }
+ }
+}

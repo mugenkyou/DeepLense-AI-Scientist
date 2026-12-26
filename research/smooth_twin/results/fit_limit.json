@@ -1,0 +1,233 @@
+{
+ "n": 18,
+ "summary": {
+  "annuli9": {
+   "median": 2.508979922123628,
+   "p90": 4.797662090968125,
+   "lowest_density": 0.9696360159581574
+  },
+  "annuli18": {
+   "median": 0.1554288375846049,
+   "p90": 0.8038129860041278,
+   "lowest_density": -11.11185787855639
+  }
+ },
+ "lenses": [
+  {
+   "group": 1,
+   "half_length": 2.0694408716303543,
+   "annuli9": {
+    "ring_snr": 1.0627910078774176,
+    "lowest_density": 1.2857275447960286
+   },
+   "annuli18": {
+    "ring_snr": 0.20501682337302635,
+    "lowest_density": -0.5753814091933513
+   }
+  },
+  {
+   "group": 2,
+   "half_length": 1.9508573721145452,
+   "annuli9": {
+    "ring_snr": 1.8598467495745068,
+    "lowest_density": 1.0253515487608371
+   },
+   "annuli18": {
+    "ring_snr": 0.2699874775022956,
+    "lowest_density": 0.3939837166353606
+   }
+  },
+  {
+   "group": 3,
+   "half_length": 0.874391484382367,
+   "annuli9": {
+    "ring_snr": 0.2963430470638391,
+    "lowest_density": 1.2448837480496526
+   },
+   "annuli18": {
+    "ring_snr": 7.393079756456689e-05,
+    "lowest_density": 0.7753309678014318
+   }
+  },
+  {
+   "group": 10,
+   "half_length": 1.1123063501369597,
+   "annuli9": {
+    "ring_snr": 2.582813323911921,
+    "lowest_density": 1.2306611881896699
+   },
+   "annuli18": {
+    "ring_snr": 0.24656589030033121,
+    "lowest_density": 0.31050184763772093
+   }
+  },
+  {
+   "group": 18,
+   "half_length": 1.3310669662264343,
+   "annuli9": {
+    "ring_snr": 0.5627452470737518,
+    "lowest_density": 1.2721119681804862
+   },
+   "annuli18": {
+    "ring_snr": 0.004119683953866551,
+    "lowest_density": 1.1039484236598336
+   }
+  },
+  {
+   "group": 21,
+   "half_length": 1.2141588962658678,
+   "annuli9": {
+    "ring_snr": 3.386880200285421,
+    "lowest_density": 1.2212337503152035
+   },
+   "annuli18": {
+    "ring_snr": 0.0855613821210867,
+    "lowest_density": -0.6950476978703068
+   }
+  },
+  {
+   "group": 22,
+   "half_length": 1.915168671758344,
+   "annuli9": {
+    "ring_snr": 1.2483136214289456,
+    "lowest_density": 1.209590107168023
+   },
+   "annuli18": {
+    "ring_snr": 0.5048177662213398,
+    "lowest_density": 0.6532169485863397
+   }
+  },
+  {
+   "group": 23,
+   "half_length": 2.749349020450988,
+   "annuli9": {
+    "ring_snr": 4.731824294864919,
+    "lowest_density": 1.1342284137275667
+   },
+   "annuli18": {
+    "ring_snr": 0.7979883589630967,
+    "lowest_density": -4.531822056258653
+   }
+  },
+  {
+   "group": 24,
+   "half_length": 2.080851671441798,
+   "annuli9": {
+    "ring_snr": 3.0559545151289216,
+    "lowest_density": 1.1485509352310448
+   },
+   "annuli18": {
+    "ring_snr": 0.10348235359938454,
+    "lowest_density": 0.6345704915534814
+   }
+  },
+  {
+   "group": 28,
+   "half_length": 2.5243259033547285,
+   "annuli9": {
+    "ring_snr": 0.7724418374117097,
+    "lowest_density": 1.2615904451908604
+   },
+   "annuli18": {
+    "ring_snr": 0.0040101706881192365,
+    "lowest_density": 0.8467436470599459
+   }
+  },
+  {
+   "group": 30,
+   "half_length": 2.072755519152817,
+   "annuli9": {
+    "ring_snr": 2.884003204143734,
+    "lowest_density": 1.1686694770933772
+   },
+   "annuli18": {
+    "ring_snr": 0.16296455287674017,
+    "lowest_density": 0.49246952017382595
+   }
+  },
+  {
+   "group": 36,
+   "half_length": 1.3129394870252293,
+   "annuli9": {
+    "ring_snr": 2.6987482431289913,
+    "lowest_density": 1.2240491076695907
+   },
+   "annuli18": {
+    "ring_snr": 0.2135625954502125,
+    "lowest_density": -1.2665528237229502
+   }
+  },
+  {
+   "group": 37,
+   "half_length": 1.136667208334984,
+   "annuli9": {
+    "ring_snr": 0.4514660070849672,
+    "lowest_density": 1.2355175885765175
+   },
+   "annuli18": {
+    "ring_snr": 0.00016445107777997262,
+    "lowest_density": 1.182962535198373
+   }
+  },
+  {
+   "group": 38,
+   "half_length": 2.3948683017572443,
+   "annuli9": {
+    "ring_snr": 4.976279354625182,
+    "lowest_density": 0.9696360159581574
+   },
+   "annuli18": {
+    "ring_snr": 2.015662976415958,
+    "lowest_density": -0.6833056355628315
+   }
+  },
+  {
+   "group": 39,
+   "half_length": 2.1531232375959415,
+   "annuli9": {
+    "ring_snr": 4.951283615208942,
+    "lowest_density": 1.2072248788226467
+   },
+   "annuli18": {
+    "ring_snr": 0.8174037824332001,
+    "lowest_density": -11.11185787855639
+   }
+  },
+  {
+   "group": 42,
+   "half_length": 1.0482955772278617,
+   "annuli9": {
+    "ring_snr": 0.8805551319356657,
+    "lowest_density": 1.1027216559451405
+   },
+   "annuli18": {
+    "ring_snr": 0.12951759466149584,
+    "lowest_density": 0.7375899194136625
+   }
+  },
+  {
+   "group": 43,
+   "half_length": 1.5963987764075749,
+   "annuli9": {
+    "ring_snr": 3.3831928548597907,
+    "lowest_density": 1.1934425307788687
+   },
+   "annuli18": {
+    "ring_snr": 0.022200049389850793,
+    "lowest_density": 1.0419352489250335
+   }
+  },
+  {
+   "group": 47,
+   "half_length": 1.290324442764653,
+   "annuli9": {
+    "ring_snr": 2.4351465203353353,
+    "lowest_density": 1.201571041058054
+   },
+   "annuli18": {
+    "ring_snr": 0.14789312229246962,
+    "lowest_density": -0.6505886159829382
+   }
+  }
+ ]
+}
