@@ -1,0 +1,132 @@
+{
+ "variance_source": "Phase 4 raw_logits.npz, orig - smear, L >= 0.5, 778 lenses",
+ "replicates": 2000,
+ "rows": [
+  {
+   "n_lenses": 200,
+   "true_mean": -0.0417,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.949,
+   "p_no_meaningful_effect": 0.9085,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 200,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.949,
+   "p_no_meaningful_effect": 0.999,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.0417,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.9435,
+   "p_no_meaningful_effect": 0.95,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.9505,
+   "p_no_meaningful_effect": 1.0,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 800,
+   "true_mean": -0.0417,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.944,
+   "p_no_meaningful_effect": 0.959,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 800,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.9395,
+   "p_no_meaningful_effect": 1.0,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.0625,
+   "scale": 1.5,
+   "network_sd": 0.0315,
+   "coverage95": 0.9495,
+   "p_no_meaningful_effect": 0.351,
+   "p_effect": 0.0145
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.0834,
+   "scale": 2.0,
+   "network_sd": 0.042,
+   "coverage95": 0.9485,
+   "p_no_meaningful_effect": 0.061,
+   "p_effect": 0.208
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.1251,
+   "scale": 3.0,
+   "network_sd": 0.0631,
+   "coverage95": 0.948,
+   "p_no_meaningful_effect": 0.0035,
+   "p_effect": 0.557
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.05,
+   "coverage95": 0.9405,
+   "p_no_meaningful_effect": 0.639,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.1,
+   "coverage95": 0.9505,
+   "p_no_meaningful_effect": 0.0895,
+   "p_effect": 0.005
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.15,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.938,
+   "p_no_meaningful_effect": 0.0,
+   "p_effect": 1.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.2,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.9295,
+   "p_no_meaningful_effect": 0.0,
+   "p_effect": 1.0
+  },
+  {
+   "n_lenses": 400,
+   "true_mean": -0.3,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.946,
+   "p_no_meaningful_effect": 0.0,
+   "p_effect": 1.0
+  }
+ ]
+}

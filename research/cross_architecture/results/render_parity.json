@@ -1,0 +1,21 @@
+{
+ "groups": 20,
+ "images": {
+  "no_sub": {
+   "model_max_abs": 0.0,
+   "counts_different_pixels": 0
+  },
+  "twin": {
+   "model_max_abs": 0.0,
+   "counts_different_pixels": 0
+  },
+  "real": {
+   "model_max_abs": 0.0,
+   "counts_different_pixels": 0
+  },
+  "smear": {
+   "model_max_abs": 0.0,
+   "counts_different_pixels": 0
+  }
+ }
+}
