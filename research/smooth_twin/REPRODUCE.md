@@ -21,11 +21,18 @@ python accept.py ../results/pilot2_controls.json ../results/acceptance2.json    
 python score.py --renders DATA/d2/pilot8680 --data DATA --out DATA/d2/pilot8680_random --random
 python analyse.py DATA/d2/pilot8680_random ../results/dry_run_untrained.json     # "not assessable"
 python plot.py ../results ../figures
-python -m pytest ../tests                                                        # 6 passed
+python -m pytest ../tests                                                        # 9 passed
+```
+
+Dry run of the length test, on 60 pilot lenses rendered with `render.py` (namespace 8670):
+
+```bash
+python score.py --renders DATA/d1/pilot8670 --data DATA --out DATA/d2/pilot8670_random_all --random --min-length 0
+python analyse.py --length-test DATA/d2/pilot8670_random_all ../results/dry_run_length_untrained.json   # "not assessable"
 ```
 
 **The study, only after the protocol is agreed:** `render_matched.py DATA/d2/main868 --namespace 868 --groups 1200`, then `score.py` with
-`--protocol-url <issue comment URL>` in place of `--random`, then `analyse.py`.
+`--protocol-url <issue comment URL>` in place of `--random`, then `analyse.py`. Length test: the same on the images of namespace 867, with `--min-length 0` and `--length-test`.
 
 `analysis/render.py`, `nets.py`, `score.py`, `crossed.py` and `checkpoints.json` come from the cross-architecture branch, so that each branch
 stands alone.

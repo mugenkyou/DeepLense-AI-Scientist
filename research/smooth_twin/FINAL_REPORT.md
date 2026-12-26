@@ -47,6 +47,11 @@ arcs most. They give none. The ridge baseline, which *can only* see radial light
 +0.08 and +0.01 from the shortest to the longest bin (`ridge_mean` in the same file). This is the pattern expected from networks that read the radial profile. It also means that Phase 4's
 +0.689 is an average over very different lenses, set by the L ≥ 0.5″ cut.
 
+**What does not fit so simply.** The *size* of the radial-light difference does not explain the curve. Real against twin, it falls only from 3.6% to 2.3% from the
+shortest to the longest bin (`relative_light_gap`), while the response falls to zero. Only the smeared vortex, whose mass profile really matches the twin's, ends at 0.2%. So the
+direction of the light change must matter, not just its amount: for long vortices, both the networks and the ridge ignore the radial change that is left. The data link the response to the mismatch in the *mass
+profile*; they do not show that radial light alone produces it.
+
 The split was chosen after Phase 4's results were known. The protocol contains a test of it on new lenses.
 
 ## Building the control
@@ -56,13 +61,13 @@ The split was chosen after Phase 4's results were known. The protocol contains a
 *Pilot lenses with L ≥ 0.5″: 18 from namespace 8680, 14 from 8681. Ring S/N: root of summed squared ring-mean differences in noise
 units. Data: `results/pilot_controls.json`, `results/pilot2_controls.json`.*
 
-| Control | Median ring S/N (limit 1) | Total light, 90th percentile (limit 1%) | Difference left, S/N (at least 5) | Accepted |
+| Control | Median ring S/N (limit 1) | Lenses with total light within 1% (at least 90%) | Difference left, S/N (at least 5) | Accepted |
 |---|---:|---:|---:|---|
-| Phase 4 twin | 5.2 / 6.6 | 2.7% / 2.9% | 15.4 / 14.1 | no |
-| Smeared vortex | 3.6 / 2.3 | 0.9% / 0.6% | 15.1 / 11.6 | no |
-| Power-law host | 4.1 | 0.4% | 15.2 | no |
-| 9 annuli | 2.5 | 0.5% | 14.6 | no |
-| **18 positive annuli** | **0.04** | **0.01%** | **13.4** | **yes** |
+| Phase 4 twin | 5.2 / 6.6 | 11 of 18 / 4 of 14 | 15.4 / 14.1 | no |
+| Smeared vortex | 3.6 / 2.3 | 16 of 18 / 13 of 14 | 15.1 / 11.6 | no |
+| Power-law host | 4.1 | 18 of 18 | 15.2 | no |
+| 9 annuli | 2.5 | 18 of 18 | 14.6 | no |
+| **18 positive annuli** | **0.04** | **14 of 14** | **13.4** | **yes** |
 
 Two values are first and second pilot. **The first round failed.** A follow-up fit (`results/fit_limit.json`) showed that 9
 annuli cannot do better, and that 18 can, but with negative mass. Revision 2 kept the criteria, required positive mass, and was
@@ -79,7 +84,11 @@ judged on new lenses. No network was used at any point.
 
 ## Next step
 
-Post the protocol, then score `real − matched` on new lenses: about 10 minutes of rendering and 1 minute of GPU time.
+Post the protocol, then run both tests on new lenses. The length test uses the images of the cross-architecture study (namespace 867), scored at all lengths. The matched control needs its own set
+(namespace 868). About 10 minutes of rendering for each set and 1 minute of GPU time.
+
+Both decision rules are implemented and were run with untrained networks. Applied to the Phase 4 scores, the length test gives a ratio of −0.02 (`results/length_test_phase4.json`). That checks the code only,
+because the split was chosen on those scores.
 
 ## Sources
 

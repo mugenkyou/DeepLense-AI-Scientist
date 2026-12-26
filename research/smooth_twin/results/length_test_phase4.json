@@ -1,0 +1,10 @@
+{
+ "source": "Phase 4 raw_logits.npz (fee9a61); the split was chosen on these data, so this checks the code, not the claim",
+ "n_long": 225,
+ "n_short": 937,
+ "long": -0.0327251342803093,
+ "short": 1.7347514075499288,
+ "ratio": -0.018864451781323843,
+ "p": 0.00035706602903838055,
+ "verdict": "confirmed: the response vanishes for long vortices"
+}

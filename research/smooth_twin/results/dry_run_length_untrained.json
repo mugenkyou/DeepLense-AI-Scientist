@@ -1,0 +1,10 @@
+{
+ "trained": false,
+ "protocol_url": null,
+ "n_long": 5,
+ "n_short": 30,
+ "long": 8.883575064455585e-09,
+ "short": 3.750438165213883e-09,
+ "ratio": 2.3686765847395232,
+ "verdict": "not assessable: no response to short vortices"
+}

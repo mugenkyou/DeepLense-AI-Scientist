@@ -24,7 +24,8 @@ against a smooth control with the same Einstein radius *and* the same radial lig
 **Planned secondary**
 
 - *Length test, confirming the exploratory result of this report:* `real − twin` for L ≥ 1.8″ is within ±15% of its value for
-  L < 0.25″. It uses the four images of the cross-architecture study (`render.py`), no fitted control, all lengths.
+  L < 0.25″. It uses the images of the cross-architecture study (`render.py`, namespace 867, 1,200 groups), no fitted control, scored with
+  `--min-length 0`. Rule: `length_test` in `analysis/analyse.py`, two one-sided tests at 5% with four degrees of freedom. If the networks do not respond to short vortices, it is not assessable.
 - `matched − twin` (what radial light alone is worth), `real − smeared`, noiseless images, the ridge.
 
 **Required image checks on the study's own lenses, before scoring:** the six criteria of `CONTROL_DESIGN.md`.

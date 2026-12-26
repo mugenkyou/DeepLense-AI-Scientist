@@ -47,3 +47,15 @@ def test_verdict(mean, expected):
     d = mean + 0.02 * rng.standard_normal((5, 1)) + 0.2 * rng.standard_normal((5, 300))
     assert verdict(summarise(d), summarise(d - mean + 0.7)).startswith(expected)
     assert verdict(summarise(d), summarise(d - mean)).startswith("not assessable")
+
+
+@pytest.mark.parametrize("long, expected", [(0.0, "confirmed"), (0.9, "not confirmed"), (-0.9, "not confirmed")])
+def test_length_test(long, expected):
+    pytest.importorskip("scipy")
+    from analyse import length_test
+    rng = np.random.default_rng(2)
+    length = np.repeat([0.1, 1.0, 2.0], 100)
+    network = 1 + 0.15 * rng.standard_normal((5, 1))
+    d = network * np.repeat([1.7, 1.0, long], 100) + 0.2 * rng.standard_normal((5, 300))
+    assert length_test(d, length)["verdict"].startswith(expected)
+    assert length_test(d - 1.7, length)["verdict"].startswith("not assessable")
