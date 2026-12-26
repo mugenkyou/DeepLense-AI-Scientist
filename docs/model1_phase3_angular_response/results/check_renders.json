@@ -1,0 +1,22 @@
+{
+ "circles": [
+  {
+   "group": 0,
+   "smeared_minus_circles": 0.005776352068373699,
+   "smeared_minus_axion": 2.1070096706699726
+  },
+  {
+   "group": 3,
+   "smeared_minus_circles": 6.961215421271396e-07,
+   "smeared_minus_axion": 0.052967948076369634
+  },
+  {
+   "group": 7,
+   "smeared_minus_circles": 0.030429055757741345,
+   "smeared_minus_axion": 7.723592031555768
+  }
+ ],
+ "new_seeds": 4000,
+ "expected_seeds": 4000,
+ "shared_seeds": 0
+}

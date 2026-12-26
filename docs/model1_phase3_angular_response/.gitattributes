@@ -1,0 +1,2 @@
+# Keep files byte-exact on Windows so the recorded SHA-256 hashes match.
+* -text
