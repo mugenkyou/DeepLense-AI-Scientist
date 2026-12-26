@@ -43,7 +43,8 @@ script: `analysis/reanalysis.py`, `analysis/plot.py`.*
 | 1.8–3.1 | 225 | −0.033 [−0.070, 0.004] | +0.014 [0.006, 0.023] | 16.2 |
 
 If the networks recognised clumps or a line, the longest vortices should give the strongest response, because they disturb the
-arcs most. They give none. This is the pattern expected from networks that read the radial profile. It also means that Phase 4's
+arcs most. They give none. The ridge baseline, which *can only* see radial light, follows the same curve: +0.53, +0.51, +0.54, +0.47, +0.28,
++0.08 and +0.01 from the shortest to the longest bin (`ridge_mean` in the same file). This is the pattern expected from networks that read the radial profile. It also means that Phase 4's
 +0.689 is an average over very different lenses, set by the L ≥ 0.5″ cut.
 
 The split was chosen after Phase 4's results were known. The protocol contains a test of it on new lenses.
