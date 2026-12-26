@@ -1,5 +1,0 @@
-rendered 160 groups in 16 files
-
-real	3m26.258s
-user	0m0.122s
-sys	0m0.121s

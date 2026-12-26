@@ -37,12 +37,12 @@ def primary(s, out):
             ("smeared", "Smeared into circles", BLUE),
             ("fine_removed", "Only the quadrupole kept", BLUE),
             ("rotated", "Control: intact line, new direction", GREY),
-            ("no_substructure", "Scale: vortex removed", ORANGE)]
-    fig, ax = plt.subplots(figsize=(7.6, 3.4))
+            ("no_substructure", "Scale: smooth twin, heavier host", ORANGE)]
+    fig, ax = plt.subplots(figsize=(7.6, 3.8))
     forest(ax, s["long"]["log_odds/noisy"], rows)
     ax.set_title(f"Same masses and radii, different angles ({s['n_long']} lenses, L ≥ 0.5″)")
-    fig.text(0.01, -0.03, "Dot: mean. Line: 95% interval over lenses. Open dots: the five CNNs. "
-             "Band: below the smallest effect of interest.", color="#666666", fontsize=8)
+    ax.set_xlabel(XLABEL + "\nFilled dot: mean. Line: 95% interval over lenses. "
+                  "Open dots: the five CNNs.\nBand: below 0.1 logits.")
     save(fig, out / "primary_result.png")
 
 
@@ -51,7 +51,7 @@ def per_lens(rows, out):
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.2))
     bins = np.linspace(-3, 3, 61)
     for key, name, color in (("rearranged", "Rearranged", BLUE),
-                             ("no_substructure", "Vortex removed", ORANGE)):
+                             ("no_substructure", "Smooth twin", ORANGE)):
         v = np.clip([r[key] for r in long], bins[0], bins[-1])
         axes[0].hist(v, bins, histtype="step", lw=2, color=color, label=name)
     axes[0].axvline(0, **ZERO)
@@ -123,7 +123,7 @@ def construction(renders, out):
     axes[1, 0].set_ylabel("Minus smooth twin")
     for ax in axes.flat:
         ax.set(xticks=[], yticks=[], xlim=(30, 120), ylim=(30, 120))
-    fig.suptitle(f"Lens {group}: every column has the same masses at the same radii", x=0.01,
+    fig.suptitle(f"Lens {group}: every column has the same mass at every radius", x=0.01,
                  ha="left", fontsize=10, color=INK)
     fig.tight_layout()
     save(fig, out / "construction.png")
