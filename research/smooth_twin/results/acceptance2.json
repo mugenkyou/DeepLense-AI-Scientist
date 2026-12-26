@@ -1,0 +1,52 @@
+{
+ "n_pilot": 48,
+ "n_failed": 0,
+ "n_long": 14,
+ "controls": {
+  "twin": {
+   "ring_snr_median": 6.627579954810886,
+   "ring_snr_p90": 8.442891651370685,
+   "pixel_snr_median": 14.108616406174848,
+   "light_error_p90": 0.029373166611834978,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": false,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  },
+  "smear": {
+   "ring_snr_median": 2.3208476721229196,
+   "ring_snr_p90": 7.175357713704659,
+   "pixel_snr_median": 11.571753705860427,
+   "light_error_p90": 0.005711758077859631,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": false,
+    "total_light": true,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": false
+  },
+  "positive": {
+   "ring_snr_median": 0.03871659801864921,
+   "ring_snr_p90": 0.5236049011599314,
+   "pixel_snr_median": 13.41001388841853,
+   "light_error_p90": 0.00012960919572807547,
+   "checks": {
+    "einstein_radius": true,
+    "ring_snr": true,
+    "total_light": true,
+    "signal_left": true,
+    "physical": true,
+    "failures": true
+   },
+   "accepted": true
+  }
+ }
+}

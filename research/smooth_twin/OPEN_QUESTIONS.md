@@ -1,0 +1,7 @@
+# Open questions
+
+1. For the maintainer: is the fitted control acceptable despite its uneven radial mass, or is `real − smeared` with the length test enough?
+2. For the maintainer: should the length test be primary? It needs no fitted control and is the simpler experiment.
+3. Do the ResNet and C4 networks follow the same length curve? The images of the cross-architecture study would show it for L ≥ 0.5″.
+4. Is CDM treated the same way? Its subhaloes also change the radial profile, and no matched twin exists for it.
+5. If the training classes had equal radial profiles, would networks learn the substructure instead? That needs new training.
