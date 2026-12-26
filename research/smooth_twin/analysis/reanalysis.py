@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from analyse import length_test
 from crossed import summarise
 
 BINS = ((0, 0.1), (0.1, 0.25), (0.25, 0.5), (0.5, 0.8), (0.8, 1.2), (1.2, 1.8), (1.8, 3.1))
@@ -47,6 +48,10 @@ def main():
         rows.append(row)
     target.write_text(json.dumps({"source": "Phase 4 raw_logits.npz (fee9a61)", "bins": rows},
                                  indent=1) + "\n", newline="\n")
+    check = length_test((v[:, at["orig"], :5] - v[:, at["twin"], :5]).T, length)
+    (target.parent / "length_test_phase4.json").write_text(json.dumps(
+        {"source": "Phase 4 raw_logits.npz (fee9a61); the split was chosen on these data, so this checks "
+         "the code, not the claim"} | check, indent=1) + "\n", newline="\n")
     for r in rows:
         print(r["from"], r["to"], r["n_lenses"], f"S/N {r['median_snr_real_vs_twin']:.1f}", *(
             f"{k}: {r[k]['mean']:.3f} [{r[k]['ci95'][0]:.3f}, {r[k]['ci95'][1]:.3f}]" for k in PAIRS))
