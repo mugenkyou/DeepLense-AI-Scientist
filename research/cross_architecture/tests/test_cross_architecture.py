@@ -71,3 +71,32 @@ def test_trained_networks_need_a_public_protocol(arguments, tmp_path):
         env={**__import__("os").environ, "PYTHONPATH": str(ANALYSIS.parents[2] / "src")})
     assert run.returncode == 2 and "protocol-url" in run.stderr
     assert not (tmp_path / "out").exists()
+
+
+def test_only_resnet_and_c4_are_corrected_together():
+    pytest.importorskip("torch")
+    from analyse import decide, summarise_arm
+    from nets import ARMS, CONFIRMATORY, DESCRIPTIVE, EXPLORATORY, REPLICATION
+    assert CONFIRMATORY == ("resnet_small_s4_ep60", "c4_equiv_matched_ep60")
+    assert EXPLORATORY == ("hybrid_matched_256_ep60",)
+    assert len(set(ARMS)) == len(ARMS) == len(CONFIRMATORY + REPLICATION + EXPLORATORY + DESCRIPTIVE) == 7
+    rng = np.random.default_rng(4)
+    arms = {a: summarise_arm(arm(m, 0.7, rng)) for a, m in zip(CONFIRMATORY, (-0.03, -0.05))}
+    raw = [s["arrangement"]["p_differs"] for s in arms.values()]
+    assert [d["holm_differs"] for d in decide(arms).values()] == holm(raw)
+    assert [d["unadjusted_differs"] for d in decide(arms, family=False).values()] == raw
+
+
+@pytest.mark.parametrize("main, link, expected", [
+    (("no meaningful", "small against"), "no meaningful", "generalises"),
+    (("no meaningful", "arrangement effect"), "no meaningful", "does not generalise"),
+    (("no meaningful", "not assessable"), "no meaningful", "open"),
+    (("no meaningful", "within 0.1 logits"), "no meaningful", "open"),
+    (("no meaningful", "no meaningful"), "arrangement effect", "open: the CNN reference"),
+    (("no meaningful", "no meaningful"), "not assessable", "generalises"),
+])
+def test_answer(main, link, expected):
+    pytest.importorskip("torch")
+    from analyse import answer
+    got = answer({i: {"verdict": v} for i, v in enumerate(main)}, {"cnn": {"verdict": link}})
+    assert got.startswith(expected)

@@ -1,0 +1,61 @@
+{
+ "variance_source": "Phase 4 raw_logits.npz, orig - smear, L >= 0.5, 778 lenses",
+ "replicates": 2000,
+ "rows": [
+  {
+   "n_lenses": 460,
+   "true_mean": -0.0417,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.9445,
+   "p_no_meaningful_effect": 0.9865,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 460,
+   "true_mean": 0.0,
+   "scale": 1.0,
+   "network_sd": 0.021,
+   "coverage95": 0.946,
+   "p_no_meaningful_effect": 1.0,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 460,
+   "true_mean": -0.0717,
+   "scale": 1.72,
+   "network_sd": 0.0362,
+   "coverage95": 0.945,
+   "p_no_meaningful_effect": 0.26,
+   "p_effect": 0.075
+  },
+  {
+   "n_lenses": 460,
+   "true_mean": 0.0,
+   "scale": 1.72,
+   "network_sd": 0.0362,
+   "coverage95": 0.944,
+   "p_no_meaningful_effect": 0.971,
+   "p_effect": 0.0
+  },
+  {
+   "n_lenses": 460,
+   "true_mean": -0.0934,
+   "scale": 2.24,
+   "network_sd": 0.0471,
+   "coverage95": 0.9395,
+   "p_no_meaningful_effect": 0.044,
+   "p_effect": 0.374
+  },
+  {
+   "n_lenses": 460,
+   "true_mean": 0.0,
+   "scale": 2.24,
+   "network_sd": 0.0471,
+   "coverage95": 0.9505,
+   "p_no_meaningful_effect": 0.8205,
+   "p_effect": 0.0
+  }
+ ],
+ "family": 2
+}

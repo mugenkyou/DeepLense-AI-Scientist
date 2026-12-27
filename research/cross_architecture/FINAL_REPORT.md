@@ -33,7 +33,7 @@ and #731, all still open on this date. No trained network has been run on a real
 | Renderer against Phase 4 | 20 lenses, 4 images each: no pixel differs, noiseless or noisy | `results/render_parity.json` |
 | New lens seeds | 4,800 seeds, none used before | `results/seed_check.json` |
 | Statistics against Phase 4 | −0.042 and +0.689 recovered from the published logits | `results/phase4_reanalysis.json` |
-| Full dry run, untrained weights | Runs end to end; all four arms "not assessable", as they should be | `results/dry_run_untrained.json` |
+| Full dry run, untrained weights | Runs end to end; every arm with a verdict is "not assessable" and the answer is "open", as they should be | `results/dry_run_untrained_two_arms.json` (first draft: `dry_run_untrained.json`) |
 
 All architectures take the same raw counts, normalised with the mean and standard deviation stored in each checkpoint, and
 return the same three classes. The comparison is fair in that sense. It is **not** fair to compare raw logit differences
@@ -44,16 +44,30 @@ between architectures, for the reason below.
 ![Logit scale and its effect on a fixed limit](figures/design.png)
 
 *Left: axion minus no-substructure gap in axion log-odds on 100 + 100 standard images, per network (small) and mean of five
-(large). Right: simulation with Phase 4's variances, 460 lenses, 600 repeats per point. Data:
+(large). Right: simulation with Phase 4's variances, 460 lenses, 600 repeats per point, corrected for the first draft's four arms. Data:
 `results/blind_scale.json`, `results/figure_power_curve.csv`; script: `analysis/plot_design.py`.*
 
 1. **A fixed limit of 0.1 logits does not transfer.** Logits of the 60-epoch ResNet and C4 networks are 1.7 and 2.2 times as
    spread as those of the Phase 4 networks. If they behaved exactly alike, relative to their own scale, the fixed limit
-   would call it "no meaningful effect" in about 18% and 2% of studies. The protocol therefore adds a limit relative to each
+   would call it "no meaningful effect" in about 26% and 4% of studies (18% and 2% with the first draft's four-arm correction, as in the figure). The protocol therefore adds a limit relative to each
    network's own vortex response.
 2. **More lenses would not help much.** Going from 400 to 800 lenses moves the chance of the right conclusion from 95.0% to
-   95.9%. The five training seeds set the limit.
-3. **The hybrid may not be testable.** Its class gap is 0.3 times the reference, and two of its five networks have almost none.
+   95.9% (four-arm correction). The five training seeds set the limit.
+3. **The hybrid cannot speak for its architecture.** All five runs stalled up to epoch 15 and ended at 56 to 67% training accuracy, against 90% or more for the other 60-epoch
+   arms of the main comparison (`results/training_status.csv`). Its class gap is 0.3 times the reference, and two of its five networks have almost none. It may even pass the gate; that would
+   show that these files react to the vortex, not that they represent a trained hybrid.
+
+## Roles of the arms
+
+| Role | Arms | Correction | Can change the answer? |
+|---|---|---|---|
+| Confirmatory | ResNet, C4 | Holm over the two, for each test | yes, it is decided by them |
+| Reference | CNN, 60 epochs and Phase 3/4 networks | none | only by holding back "generalises" |
+| Exploratory | hybrid | none | no |
+| Descriptive | CNN 25 epochs (T4), small C4 | none, no verdict | no |
+
+The first draft had the CNN and the hybrid in the Holm family. Both were moved before any scoring. This makes the correction for ResNet and C4 less strict (a factor of 2 instead of 4 for the
+smaller p-value), which the maintainer should know when judging it. No limit was changed.
 
 These use standard images only, so they reveal nothing about the contrast under test.
 

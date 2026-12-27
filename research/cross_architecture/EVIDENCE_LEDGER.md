@@ -10,7 +10,7 @@
 | Real minus smeared is −0.042 [−0.068, −0.015] for the five known networks | Independently recomputed from published data | `results/phase4_reanalysis.json` | New code on Phase 4 logits | High |
 | ResNet and C4 logits are 1.7 and 2.2 times as spread | Measured | `results/blind_scale.json` | 200 standard images, five networks each | High for the class gap |
 | The same factor applies to their vortex response | Hypothesis | | Needs the study | Unknown |
-| A fixed 0.1-logit limit would mostly miss a Phase-4-like C4 network | Inferred (simulation) | `results/figure_power_curve.csv` | Depends on the row above and on CNN variances | Medium |
+| A fixed 0.1-logit limit would mostly miss a Phase-4-like C4 network | Inferred (simulation) | `results/design_simulation_two_arms.json`; first draft: `results/figure_power_curve.csv` | Depends on the row above and on CNN variances | Medium |
 | The combined interval covers 93 to 95% | Measured (simulation) | `results/design_simulation.json` | 14 settings, 2,000 repeats, Gaussian components | High under that model |
-| The hybrid had not finished training | Reported by #945 | release `meta/`, #945 | Final training accuracy 0.62 read for seed 0 | High |
+| The hybrid had not finished training | Reported by #945 | `results/training_status.csv`, from the release metadata | All five: stalled to epoch 15, training accuracy 56 to 67% | High |
 | The missing arrangement effect generalises | **Not tested** | | | None |

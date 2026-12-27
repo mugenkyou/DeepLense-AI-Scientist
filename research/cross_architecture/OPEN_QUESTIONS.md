@@ -3,7 +3,7 @@
 For the maintainer:
 
 1. Is a limit of 15% of each network's own vortex response acceptable beside 0.1 logits?
-2. Should the hybrid stay in the Holm family, given its unfinished training? The draft keeps it.
+2. The Holm family is now ResNet and C4 only, with the CNN as reference and the hybrid as exploratory. You had asked for a correction across the architectures. Is this split right?
 3. May the study start before #494, #425 and #731 are finished? It needs no training and about 20 minutes of compute.
 
 Scientific:
