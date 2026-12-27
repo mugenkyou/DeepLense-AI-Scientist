@@ -10,7 +10,6 @@ the protocol is a draft for review.
 
 - [`PROTOCOL.md`](PROTOCOL.md): contrast, decision rules, sensitivity analysis
 - [`CONTROL_DESIGN.md`](CONTROL_DESIGN.md): criteria, revision 2, annular density
-- [`FINAL_REPORT.md`](FINAL_REPORT.md): results so far
-- [`INTERNAL_CRITICAL_REVIEW.md`](INTERNAL_CRITICAL_REVIEW.md): weak points
+- [`FINAL_REPORT.md`](FINAL_REPORT.md): results so far, with the critical review
 - [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md), [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)
 - [`REPRODUCE.md`](REPRODUCE.md): environments and commands

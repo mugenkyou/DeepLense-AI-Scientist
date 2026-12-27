@@ -21,7 +21,7 @@
 | 4. Validation | complete, on images and with untrained networks |
 | 5. Measurements | re-analysis complete; new scoring **not started** |
 | 6. Independent reproduction | not done |
-| 7. Research review | [`INTERNAL_CRITICAL_REVIEW.md`](INTERNAL_CRITICAL_REVIEW.md) |
+| 7. Research review | [critical review](#critical-review) |
 
 ## Re-analysis of the Phase 4 logits
 
@@ -98,6 +98,35 @@ reported without a pass limit, because no evidence supports one. The control was
 - **Not shown either:** that the networks ignore the control's uneven mass. It has not been scored.
 - This says the *networks* rely on radial information in *this* simulator, where every substructure class also changes the
   radial profile. It says nothing about dark matter.
+
+## Critical review
+
+**Strongest argument against the re-analysis.** Length changes more than the profile match. A long vortex also has most of its
+mass outside the ring and fewer points near the arcs, so a network that looks for clumps *on the arcs* could react less too.
+Two facts speak against that: the smeared vortex, which has no clumps, follows the same curve within 0.07 logits, and the image
+difference is larger, not smaller. It is still a post-hoc split, so it needs the planned test.
+
+**Second argument.** Real against twin, the radial light still differs by 2.3% for long vortices, two thirds of the gap for short ones, yet the response is zero. "The networks read radial light" is
+therefore too simple. What disappears with length is the mass-profile mismatch, and with it one *pattern* of radial change.
+
+**Strongest argument against the new control.** Its mass is contrived: smooth in angle but not in radius, by the amounts given under
+[Weakness of this control](#weakness-of-this-control-uneven-mass), and visible in the images. A network could react to those rings. `real − matched` is therefore read
+beside `real − smeared`: one fixes the light with odd mass, the other fixes the mass with slightly different light. If they
+agree, that is consistent with the oddity not mattering. It does not prove it, since two side effects could cancel.
+
+*Corrected after review: an earlier version of this paragraph gave the lowest density as 0.07 (it is 0.05), and concluded from agreement that "the oddity does not matter".*
+
+| Question | Answer |
+|---|---|
+| Was the control tuned until it passed? | One revision, with the reason and unchanged criteria committed before new lenses were rendered (`0df110e`) |
+| Is 14 long lenses enough for a pilot? | For a median of 0.04 against a limit of 1, yes. Not for rare failures, so the criteria are rechecked on the study's lenses |
+| Could matching remove the signal itself? | Substructure's effect on radial light is removed on purpose. The question is what is left. An S/N of 13 is left |
+| Is a null meaningful? | Only through the gate. The first version of `analyse.py` had none, and untrained networks received "no meaningful response". Found in the dry run and fixed before any scoring |
+| Did the acceptance criteria cover this? | No. They ask for positive density, not for an even one, and the control passed as written. The criteria were not changed afterwards |
+| Why no limit for the agreement of the two controls? | No measurement says how large a difference is harmless. A number chosen now would be arbitrary, so the difference is reported descriptively |
+| How much new information is in the comparison? | About half. `real − smeared` is already known from Phase 4 for these networks (−0.042), so mostly the matched side is new |
+| Independent units | Five networks and the lenses, crossed. Bins share networks, so their intervals are not independent |
+| Are the conclusions stronger than the evidence? | "Governed by the radial profile" rests on seven bins of one simulator and one architecture |
 
 ## Next step
 
