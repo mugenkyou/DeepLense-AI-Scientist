@@ -59,3 +59,34 @@ def test_length_test(long, expected):
     d = network * np.repeat([1.7, 1.0, long], 100) + 0.2 * rng.standard_normal((5, 300))
     assert length_test(d, length)["verdict"].startswith(expected)
     assert length_test(d - 1.7, length)["verdict"].startswith("not assessable")
+
+
+@pytest.mark.parametrize("matched, smeared, expected", [
+    (0.0, 0.0, "agree"), (0.4, 0.3, "agree"), (0.4, 0.0, "disagree"), (0.0, 0.4, "disagree"), (0.4, -0.4, "disagree")])
+def test_sensitivity_compares_the_two_controls(matched, smeared, expected):
+    pytest.importorskip("scipy")
+    from analyse import sensitivity
+    from crossed import summarise
+    rng = np.random.default_rng(3)
+    a, b = (m + 0.02 * rng.standard_normal((5, 1)) + 0.2 * rng.standard_normal((5, 300)) for m in (matched, smeared))
+    table = {"real_minus_matched": summarise(a), "real_minus_smeared": summarise(b),
+             "real_minus_twin": summarise(a - matched + 0.7), "smeared_minus_matched": summarise(a - b)}
+    s = sensitivity(table)
+    assert s["controls"] == expected
+    assert sensitivity(table | {"real_minus_twin": summarise(a - matched)})["controls"] == "not assessable"
+    assert s["smeared_minus_matched"]["mean"] == pytest.approx(a.mean() - b.mean())
+
+
+def test_annular_density_agrees_with_the_saved_fits():
+    pytest.importorskip("matplotlib")
+    import annular_density as ad
+    from fit_limit import FINE
+    from render import gen
+    assert ad.FINE == pytest.approx(FINE) and ad.BACKGROUND == gen.NOMINAL_BACKGROUND_RMS
+    rows = ad.fits(Path(ad.__file__).parents[1] / "results" / "pilot2_controls.json")
+    assert len(rows) == 14
+    for r in rows:
+        ratio = ad.density(r, "mass")
+        h = np.array(r["mass"])[0] / np.diff(FINE)[0] / (ratio[0] - 1)
+        assert (ratio > 0).all()
+        assert ratio.min() * h == pytest.approx(r["lowest_density"], rel=1e-6)

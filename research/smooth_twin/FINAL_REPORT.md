@@ -9,7 +9,8 @@
    profiles agree, the five networks barely react: −0.033 [−0.070, 0.004]. The images still differ clearly there, with a
    median S/N of 16. For the shortest vortices, which act as one central point mass, the response is largest: +1.74.
 2. **A better control now exists.** It matches the radial light to a median of 0.04 noise units, against 6.6 for the Phase 4 twin,
-   with the same Einstein radius. It passed criteria written down before it was rendered. The first four candidates did not.
+   with the same Einstein radius. It passed criteria written down before it was rendered. The first four candidates did not. **Its mass is
+   uneven,** which shows in the images, so its result must be read beside the smeared vortex.
 3. **It has not been scored.** The protocol waits for review on #865.
 
 | Stage | State |
@@ -73,12 +74,28 @@ Two values are first and second pilot. **The first round failed.** A follow-up f
 annuli cannot do better, and that 18 can, but with negative mass. Revision 2 kept the criteria, required positive mass, and was
 judged on new lenses. No network was used at any point.
 
+### Weakness of this control: uneven mass
+
+*Added after review, from the saved fits and pilot renders. The table above is unchanged.*
+
+![Annular density of the fitted control](figures/annular_density.png)
+
+*Surface density of the 18 annuli relative to the host, 14 accepted pilot lenses. Data: `results/annular_density.json`, script: `analysis/annular_density.py`.*
+
+The density runs from 0.05 to 1.99 times the host's (5% to 95%: 0.51 to 1.58), while the vortex's own profile stays between 1.00 and 1.08. It is never negative, but in 3 of 14 lenses an annulus
+rests on the floor that keeps it positive. In a typical lens the profile reverses direction 8 times. The pattern is visible: the control's image differs from the smeared vortex's, which has no
+clumps either, with a median S/N of 11.6 (`results/annular_density_first_lenses.json`, 18 lenses).
+
+So a response to `real − matched` could come from the vortex *or* from these rings. The protocol now says in advance how it is read beside `real − smeared`, and that their difference is
+reported without a pass limit, because no evidence supports one. The control was not changed. Full table: [`CONTROL_DESIGN.md`](CONTROL_DESIGN.md).
+
 ## What this does and does not show
 
 - **Supported for these five networks:** the twin difference is governed by the radial profile. Whether *nothing* else
   contributes is what the matched control would test.
 - **Not shown:** that the networks use no substructure at all, that other architectures behave alike, or that CDM subhaloes
   are treated the same way.
+- **Not shown either:** that the networks ignore the control's uneven mass. It has not been scored.
 - This says the *networks* rely on radial information in *this* simulator, where every substructure class also changes the
   radial profile. It says nothing about dark matter.
 
@@ -87,7 +104,7 @@ judged on new lenses. No network was used at any point.
 Post the protocol, then run both tests on new lenses. The length test uses the images of the cross-architecture study (namespace 867), scored at all lengths. The matched control needs its own set
 (namespace 868). About 10 minutes of rendering for each set and 1 minute of GPU time.
 
-Both decision rules are implemented and were run with untrained networks. Applied to the Phase 4 scores, the length test gives a ratio of −0.02 (`results/length_test_phase4.json`). That checks the code only,
+Both decision rules and the sensitivity comparison are implemented and were run with untrained networks (`results/dry_run_untrained_sensitivity.json`; the earlier `dry_run_untrained.json` is kept). Applied to the Phase 4 scores, the length test gives a ratio of −0.02 (`results/length_test_phase4.json`). That checks the code only,
 because the split was chosen on those scores.
 
 ## Sources

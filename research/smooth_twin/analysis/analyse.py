@@ -14,7 +14,8 @@ from scipy.stats import t as student
 
 MARGIN = 0.1
 CONTRASTS = {"real_minus_matched": ("real", "matched"), "real_minus_twin": ("real", "twin"),
-             "real_minus_smeared": ("real", "smear"), "matched_minus_twin": ("matched", "twin")}
+             "real_minus_smeared": ("real", "smear"), "matched_minus_twin": ("matched", "twin"),
+             "smeared_minus_matched": ("smear", "matched")}
 
 
 def verdict(s, vortex):
@@ -27,6 +28,24 @@ def verdict(s, vortex):
         return ("responds to the vortex beyond radial light" if s["mean"] > 0
                 else "scores the vortex lower than its matched control")
     return "inconclusive"
+
+
+def reading(s):
+    """The primary rule's outcome for one contrast, used to compare the two controls."""
+    if s["p_within_margin"] < 0.05:
+        return "within the limit"
+    if s["p_differs"] < 0.05 and abs(s["mean"]) >= MARGIN:
+        return "higher" if s["mean"] > 0 else "lower"
+    return "undecided"
+
+
+def sensitivity(s):
+    """Do both controls lead to the same reading? Descriptive: it never changes the verdict."""
+    a, b = (reading(s[k]) for k in ("real_minus_matched", "real_minus_smeared"))
+    gap = s["smeared_minus_matched"]  # equals (real - matched) - (real - smeared), lens by lens
+    return {"real_minus_matched": a, "real_minus_smeared": b,
+            "controls": "not assessable" if s["real_minus_twin"]["ci95"][0] <= 0 else "undecided" if "undecided" in (a, b) else "agree" if a == b else "disagree",
+            "smeared_minus_matched": {k: gap[k] for k in ("mean", "ci95", "per_network")}}
 
 
 def length_test(d, length, share=0.15):
@@ -76,6 +95,7 @@ def main():
                      | {"ridge_mean": float((x[:, at[a], 5] - x[:, at[b], 5]).mean())}
                      for k, (a, b) in CONTRASTS.items()}
     out["verdict"] = verdict(out["noisy"]["real_minus_matched"], out["noisy"]["real_minus_twin"])
+    out["sensitivity"] = sensitivity(out["noisy"])
     target.write_text(json.dumps(out, indent=1) + "\n", newline="\n")
     print(out["verdict"], {k: round(s["mean"], 3) for k, s in out["noisy"].items()})
 

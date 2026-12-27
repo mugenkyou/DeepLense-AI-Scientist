@@ -19,9 +19,11 @@ python render_matched.py DATA/d2/pilot8680 --namespace 8680 --groups 48
 python accept.py ../results/pilot_controls.json  ../results/acceptance.json      # all four "accepted": False
 python accept.py ../results/pilot2_controls.json ../results/acceptance2.json     # "positive" accepted
 python score.py --renders DATA/d2/pilot8680 --data DATA --out DATA/d2/pilot8680_random --random
-python analyse.py DATA/d2/pilot8680_random ../results/dry_run_untrained.json     # "not assessable"
+python analyse.py DATA/d2/pilot8680_random ../results/dry_run_untrained_sensitivity.json     # "not assessable"; dry_run_untrained.json is the earlier version
+python annular_density.py ../results/pilot2_controls.json ../results/annular_density.json ../figures/annular_density.png
+python annular_density.py DATA/d2/pilot8680 ../results/annular_density_first_lenses.json <any.png>
 python plot.py ../results ../figures
-python -m pytest ../tests                                                        # 9 passed
+python -m pytest ../tests                                                        # 15 passed
 ```
 
 Dry run of the length test, on 60 pilot lenses rendered with `render.py` (namespace 8670):

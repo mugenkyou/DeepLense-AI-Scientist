@@ -12,4 +12,7 @@
 | No first-round candidate matches the radial light | Measured | `results/acceptance.json` | Preset criteria | High |
 | 9 annuli cannot match it, 18 can with negative mass | Measured, after the first pilot | `results/fit_limit.json` | More iterations, no pull | High for this fit |
 | 18 positive annuli pass every criterion | Measured | `results/acceptance2.json` | New lenses, unchanged criteria | High for 14 lenses |
+| The accepted control has uneven mass: 0.05 to 1.99 times the host's, never negative | Measured, after review | `results/annular_density.json` | Recomputed from the saved fits; host radius checked against 18 renders | High |
+| Its ring pattern shows in the images: median S/N 11.6 against the smeared vortex | Measured, after review | `results/annular_density_first_lenses.json` | Same script gives the published 15.1 and 15.4 for smeared and twin | High for these 18 lenses |
+| The networks ignore that pattern | **Not tested** | | Needs the protocol's sensitivity analysis | Open |
 | Networks use nothing beyond radial light | Hypothesis | | Needs the protocol | Open |

@@ -19,10 +19,11 @@ torch.backends.cudnn.allow_tf32 = False
 
 DIGESTS = json.loads((Path(__file__).parent / "checkpoints.json").read_text())
 REFERENCE = "ref_cnn_ep25_mps"  # the five networks of Phases 3 and 4
-CONFIRMATORY = ("cnn_medium_s4_ep60", "resnet_small_s4_ep60", "c4_equiv_matched_ep60",
-                "hybrid_matched_256_ep60")
-DESCRIPTIVE = (REFERENCE, "cnn_medium_s4_ep25_t4", "c4_equiv_small_ep60")
-ARMS = CONFIRMATORY + DESCRIPTIVE
+CONFIRMATORY = ("resnet_small_s4_ep60", "c4_equiv_matched_ep60")  # the only Holm family
+REPLICATION = ("cnn_medium_s4_ep60", REFERENCE)  # link to Phases 3 and 4, unadjusted
+EXPLORATORY = ("hybrid_matched_256_ep60",)  # training unfinished (#945), unadjusted
+DESCRIPTIVE = ("cnn_medium_s4_ep25_t4", "c4_equiv_small_ep60")
+ARMS = CONFIRMATORY + REPLICATION + EXPLORATORY + DESCRIPTIVE
 SEEDS = range(5)
 CLASSES = ["no_sub", "cdm", "axion"]
 RIDGE_SHA256 = "b50a111f1c44541b6dd576f030d9229e158b8b91ed53b0320e199f9c8af8a99b"

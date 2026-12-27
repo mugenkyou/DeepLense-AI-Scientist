@@ -59,3 +59,51 @@ a limit of 1. A follow-up fit showed that 9 annuli cannot do better, and that 18
 One new candidate, `positive`: 18 annuli, with the total surface density held at or above 5% of the host's by a penalty.
 Same light fit, same Einstein radius, 17 free parameters. **The criteria are unchanged.** It is judged on 48 new lenses,
 `[360, 8681]`. This is the last revision in this round: if it fails, no new control is proposed.
+
+---
+
+## Annular density, added after review
+
+**New diagnostics of the existing fits.** Nothing above was changed: not the control, its criteria or its acceptance. No image was rendered and no network was used.
+Script: `analysis/annular_density.py`. Data: `results/annular_density.json` (the 14 long lenses the control was accepted on) and `results/annular_density_first_lenses.json`
+(the 18 of namespace 8680, from their saved renders).
+
+Density here is the surface density averaged around the circle, as a multiple of the host's at the same radius. 1 is the host alone. It is constant inside each of the 18 annuli.
+
+![Annular density of the fitted control](figures/annular_density.png)
+
+| All annuli of all lenses | Control, 14 lenses | Vortex itself, same 14 | Control, first 18 |
+|---|---:|---:|---:|
+| Minimum | 0.050 | 1.000 | 0.050 |
+| 5% quantile | 0.51 | 1.00 | 0.43 |
+| 25% quantile | 0.95 | 1.00 | 0.89 |
+| Median | 1.01 | 1.01 | 1.02 |
+| Mean | 1.01 | 1.02 | 1.02 |
+| 75% quantile | 1.08 | 1.03 | 1.12 |
+| 95% quantile | 1.58 | 1.06 | 1.67 |
+| Maximum | 1.99 | 1.08 | 2.05 |
+| Standard deviation | 0.31 | 0.02 | 0.35 |
+| Mean distance from the host | 0.19 | 0.02 | 0.23 |
+| Negative or zero | 0 of 252 | 0 of 252 | 0 of 324 |
+| Lenses with an annulus at the 5% floor | 3 of 14 | 0 | 5 of 18 |
+| Median jump between neighbours | 0.17 | 0.00 | 0.24 |
+| Largest jump between neighbours | 1.94 | 0.07 | 2.00 |
+| Median reversals per lens (up then down, both over 0.1) | 8 | 0 | 9 |
+
+Values for each annulus are in the files. The unevenness is largest between about 0.4″ and 0.9″.
+
+**The control does introduce artificial radial features.**
+
+- **Zigzag.** Neighbouring annuli swing up and down, by up to twice the host's density, where the vortex's own profile is nearly flat. The mean and median hide this, because the swings cancel.
+- **The floor is active.** In 3 of 14 lenses an annulus rests on the 5% floor. There, positive mass comes from the penalty and not from the light. Without it, the fit used negative mass
+  (`results/fit_limit.json`).
+- **Steps.** Density jumps at the same 17 radii in every lens. In most annuli about half the lenses lie above the host, so the direction varies. There is an
+  exception beside the Einstein ring: at 1.25–1.375″ only 3 of the first 18 lenses lie above, and at 1.375–1.5″ 15 of 18. In the 14 accepted lenses it is 5 and 8 of 14. A pattern that repeats
+  between lenses would be easier for a network to react to.
+- **It shows in the images.** The control and the smeared vortex are both without clumps, yet their noiseless images differ with a median S/N of 11.6 (2.9 to 24.7) in the first 18 lenses. For
+  comparison, real against matched is 16.5 and real against smeared 15.1. Part of the 11.6 is the smeared vortex's own light mismatch (ring S/N 3.6 in the median).
+
+**What the criteria missed.** Criterion 5 asks only for positive density. None limits unevenness, and criterion 4 counts the control's own pattern as "difference left". The control passed the rules as written.
+They do not show that its mass is realistic, and it is not: it is a fitting device.
+
+**What follows.** `real − matched` alone cannot separate the vortex from the control's rings. The protocol therefore reads it beside `real − smeared`.
