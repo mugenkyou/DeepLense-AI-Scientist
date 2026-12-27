@@ -14,7 +14,7 @@ and #731, all still open on this date. No trained network has been run on a real
 | 4. Validation | complete |
 | 5. Measurements | **not started** |
 | 6. Independent reproduction | not applicable yet |
-| 7. Research review | design reviewed, see [`INTERNAL_CRITICAL_REVIEW.md`](INTERNAL_CRITICAL_REVIEW.md) |
+| 7. Research review | design reviewed, see [critical review](#critical-review) |
 
 ## What was known
 
@@ -57,6 +57,8 @@ between architectures, for the reason below.
    arms of the main comparison (`results/training_status.csv`). Its class gap is 0.3 times the reference, and two of its five networks have almost none. It may even pass the gate; that would
    show that these files react to the vortex, not that they represent a trained hybrid.
 
+These use standard images only, so they reveal nothing about the contrast under test.
+
 ## Roles of the arms
 
 | Role | Arms | Correction | Can change the answer? |
@@ -69,8 +71,6 @@ between architectures, for the reason below.
 The first draft had the CNN and the hybrid in the Holm family. Both were moved before any scoring. This makes the correction for ResNet and C4 less strict (a factor of 2 instead of 4 for the
 smaller p-value), which the maintainer should know when judging it. No limit was changed.
 
-These use standard images only, so they reveal nothing about the contrast under test.
-
 One correction to earlier numbers: with one interval over seeds and lenses, Phase 4's real minus smeared difference is
 [−0.068, −0.015]. It is small, 6% of the vortex response, but it is not zero.
 
@@ -82,9 +82,37 @@ One correction to earlier numbers: with one interval over seeds and lenses, Phas
   between-network SD of 0.1 logits, a true zero is recognised only 9% of the time (`results/design_simulation.json`).
 - The scale estimate uses the axion and no-substructure classes, not the vortex response itself.
 
+## Critical review
+
+**Strongest argument against it.** "No meaningful effect" could be concluded for a network that sees only mass and radial
+light. The gate only asks for a response to `real − twin`, and the twin differs in host mass and radial light too. So a pass
+means "arrangement does not matter to what this network uses", not "the network sees substructure". The report must say it
+that way. Direction 2 (a better twin) is what could separate the two.
+
+| Question | Answer |
+|---|---|
+| Does the control isolate one variable? | No. It removes the line and the graininess. In Phase 4 the two could be compared; here one contrast was asked for |
+| Is the comparison between architectures fair? | Within an architecture, yes. Between them, logits are not on one scale, so no such test is planned |
+| Is the 15% limit principled? | It restates Phase 4's 0.1 logits as a share. It was chosen *after* Phase 4, but before any other network was scored. It is a judgement, and the maintainer should agree to it |
+| Did looking at the logit scale leak the answer? | It used standard axion and no-substructure images. The size of a class gap says nothing about real against smeared |
+| Is the sample adequate? | For CNN-like variances. The number of networks, five, is the weak point, and cannot be raised without training |
+| Could the gate hide bad news? | A failed arm stays in the Holm family and is reported as not assessable, never as a null |
+| Does passing the gate make a checkpoint representative? | No. It shows that this file reacts to the vortex. The hybrid stalled in all five runs and ended at 56 to 67% training accuracy, so it is exploratory whatever the gate says |
+| Was the family made smaller to get an easier result? | It does make the test easier for ResNet and C4 (factor 2 instead of 4). The reason is what each arm can show, and no network had been scored. A reader who prefers four can redo it: the raw p-values of every arm are saved under `arms` |
+| Are ResNet and C4 fully trained? | Not proven. Their training loss still fell in the last 10 epochs, and C4 fits its training set almost perfectly while ResNet reaches 91%. Equal epochs are not equal fit |
+| Is the interval valid? | With five networks, coverage was 93 to 95% under Gaussian components. Heavy tails between seeds were not simulated |
+| Are lenses independent of training data? | Seeds are disjoint. Images were not compared with the training images |
+| Does it add anything? | Yes: one result per architecture where the repository has none. If all agree, the gain is modest |
+
+**Weakness found while building it.** The first draft used only Phase 4's absolute limit. The scale check showed that this would
+have made the result depend mostly on how large each architecture's logits are. The relative limit was added before any scoring.
+
+**Weakness found in review.** The first draft kept the unfinished hybrid in the confirmatory family and relied on the gate to catch it. The gate cannot do that. The CNN
+was in the family too, although it cannot show that the finding extends to a new architecture.
+
 ## Next step
 
-Post [`ISSUE_COMMENT_DRAFT.md`](ISSUE_COMMENT_DRAFT.md) with the protocol, agree on the relative limit, then run the two commands in
+Post the protocol on #865, agree on the relative limit and the two-arm Holm family, then run the two commands in
 [`REPRODUCE.md`](REPRODUCE.md), section 4.
 
 ## Sources

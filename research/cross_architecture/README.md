@@ -11,7 +11,6 @@ Does the Phase 3 and 4 finding of #865, no meaningful difference between a real 
 | Exploratory, training unfinished | hybrid |
 
 - [`PROTOCOL.md`](PROTOCOL.md): contrast, roles, correction, decision rules
-- [`FINAL_REPORT.md`](FINAL_REPORT.md): what was checked and found while designing it
-- [`INTERNAL_CRITICAL_REVIEW.md`](INTERNAL_CRITICAL_REVIEW.md): weak points
+- [`FINAL_REPORT.md`](FINAL_REPORT.md): what was checked and found while designing it, with the critical review
 - [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md), [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)
 - [`REPRODUCE.md`](REPRODUCE.md): environments and commands
