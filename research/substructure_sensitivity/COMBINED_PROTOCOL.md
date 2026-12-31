@@ -11,13 +11,13 @@ It joins two drafts, as agreed on [28 December](https://github.com/ML4SCI/DeepLe
 
 | | Study A: architectures | Study B: vortex length |
 |---|---|---|
-| Question | Phases 3 and 4 found no meaningful average difference between a real axion vortex and the same masses smeared around circles, for five CNNs. Does that hold for ResNet and C4? | Does the response of those five CNNs to a vortex vanish when the vortex is long? |
-| Hypothesis | `real − smeared` is small for ResNet and C4 too | `real − twin` for long vortices is within ±15% of its size for short ones |
+| Question | Phases 3 and 4 found no meaningful average difference between a real axion vortex and the same masses smeared around circles, for five CNNs. Does that hold for ResNet and C4? | Does the response of those five CNNs to a vortex become negligible, below 15% of the short-vortex response, when the vortex is long? |
+| Hypothesis | `real − smeared` is small for ResNet and C4 too | The mean `real − twin` for long vortices is close to zero: smaller in size than 15% of its mean for short vortices |
 | Primary contrast | `real − smeared` | `real − twin`, long against short |
 | Networks | ResNet and C4 decide | the five networks of Phases 3 and 4 |
 | Status | first primary question | second primary question, with its own rule |
 
-**Why length matters.** The twin's extra mass grows with radius everywhere, the vortex's only up to its half-length L. Their radial mass profiles therefore agree only when L reaches past the Einstein ring (about 1.3″). A network that recognises a line or clumps should still respond to long vortices. One that follows the radial mass profile should not.
+**Why length matters.** The twin's extra mass grows with radius everywhere, the vortex's only up to its half-length L. Their radial mass profiles therefore agree only when L reaches past the Einstein ring (about 1.3″). A network that recognises a line or clumps should still respond to long vortices. One that follows the radial mass profile should respond little or not at all.
 
 ## 2. Images and score
 
@@ -43,10 +43,10 @@ Smearing keeps the mass inside every radius. It removes two things at once, the 
 |---|---|
 | Positive | The real arrangement raises the axion score, compared with the same masses on circles |
 | Negative | The real arrangement lowers it |
-| Negligible | The difference is small by the limits below. The average response does not depend on the arrangement. Single lenses may still change, and it does not show that the network sees no substructure |
+| Negligible (**Study A only**) | The verdict "no meaningful arrangement effect" of section 5: the average difference is within both limits, but not necessarily zero. Single lenses may still change, and it does not show that the network sees no substructure |
 
 - **In Study A** it is the primary contrast, judged by the rule in section 5.
-- **In Study B** it is reported beside `real − twin`, for short and for long vortices, with a 95% interval, each network's value and the ridge. It is descriptive and cannot change the verdict. For short vortices it must be close to 0, because there is almost no arrangement to smear, so only the long group is informative.
+- **In Study B** it is reported beside `real − twin`, for short and for long vortices, with a 95% interval, each network's value and the ridge. It is descriptive: it has no limit and no verdict of its own, and it cannot change the verdict of the length test. An interval that includes 0 is not evidence of no difference. For short vortices it must be close to 0, because there is almost no arrangement to smear, so only the long group is informative.
 
 ## 3. Networks
 
@@ -87,7 +87,7 @@ The expected numbers scale Phase 4's counts (778, 937 and 225 of 2,000) to 1,200
 
 **Three conditions per arm**
 
-1. **Gate:** the 95% interval of `real − twin` lies above 0. Otherwise the arm is *not assessable*, because a network that does not react to the vortex cannot show whether its arrangement matters.
+1. **Gate:** the 95% interval of `real − twin` lies above 0. Otherwise the arm is *not assessable*: a positive response to the vortex was not established, so a small `real − smeared` could not be interpreted. This does not show that the network has no response.
 2. **Absolute limit:** `real − smeared` lies within ±0.1 logits (two one-sided tests, 5%).
 3. **Relative limit (15%):** `|real − smeared| < 0.15 × (real − twin)`, tested as two linear contrasts, so that no ratio is formed.
 
@@ -106,9 +106,11 @@ The expected numbers scale Phase 4's counts (778, 937 and 225 of 2,000) to 1,200
 
 If two rows fit, the arrangement-effect row comes before the ones below it.
 
+**What "arrangement effect" means.** A difference from 0 was detected, and its *estimated* size is at least 0.1 logits. It does not prove that the true effect exceeds 0.1 logits or 15% of the vortex response.
+
 **Answer to Study A**
 
-1. *Does not generalise*, if ResNet or C4 shows an arrangement effect.
+1. *Does not generalise to both architectures*, if ResNet or C4 shows an arrangement effect. One is enough, and the report names which.
 2. *Generalises to ResNet and C4*, if both get "no meaningful arrangement effect" or "small against the vortex response", and neither CNN reference arm shows an arrangement effect.
 3. *Open* otherwise. The report says which arm is the reason.
 
@@ -116,7 +118,7 @@ If two rows fit, the arrangement-effect row comes before the ones below it.
 
 Let *short* and *long* be the mean `real − twin` of the two length groups, over the five networks.
 
-1. **Gate:** the 95% interval of *short* (networks and lenses crossed) lies above 0. Otherwise the test is *not assessable*.
+1. **Gate:** the 95% interval of *short* (networks and lenses crossed) lies above 0. Otherwise the test is *not assessable*: a positive response to short vortices was not established, which does not show that there is none.
 2. **Test:** `−0.15 × short < long < 0.15 × short`, as two one-sided tests at 5%, both of which must pass.
 
 Each test uses the five per-network values of `long + 0.15 × short` or `0.15 × short − long`. Its variance is the variance between networks divided by 5, plus the lens variance of both groups. It has 4 degrees of freedom. The lens part is partly counted twice, which makes the test conservative ([`length_test`][LENGTH]).
@@ -124,10 +126,14 @@ Each test uses the five per-network values of `long + 0.15 × short` or `0.15 ×
 | Gate | Test | Verdict |
 |---|---|---|
 | fails | | not assessable |
-| passes | both pass | **confirmed: the response vanishes for long vortices** |
+| passes | both pass | **confirmed: the response to long vortices is smaller in size than 15% of the response to short ones** |
 | passes | otherwise | not confirmed |
 
+**"Confirmed" does not mean exactly zero,** and not necessarily within Study A's 0.1 logits. With Phase 4's short response of +1.735, the limit would be about 0.26 logits.
+
 This limit is relative to the response to *short vortices*, while the one in Study A is relative to each arm's own response at L ≥ 0.5″. The 0.1-logit limit is not part of Study B's rule.
+
+**`real − smeared`** is reported for both length groups as a descriptive comparison, without a verdict.
 
 **The two questions stay separate.** Study B is not in the Holm family, neither study's verdict can change the other's, and both are reported whatever they show. No correction is applied across the two (section 12, point 1).
 
@@ -136,15 +142,16 @@ This limit is relative to the response to *short vortices*, while the one in Stu
 | Outcome | It means | It does not mean |
 |---|---|---|
 | A: generalises | For these ResNet and C4 networks, the arrangement hardly matters to what they use | that they see substructure (`twin` also differs in host mass and radial light), or that all architectures behave this way |
-| A: does not generalise | At least one arm responds to the line, the graininess, or both | which of the two it is |
-| A: not assessable | The arm does not react to `real` against `twin` | a null result |
+| A: does not generalise to both | An arrangement effect was detected in ResNet, C4 or both, and the report names which. It comes from the line, the graininess, or both | that both architectures show it, that the true effect exceeds a limit, or which of the two features causes it |
+| A: not assessable | A positive response to `real` against `twin` was not established | that the arm has no response, or that the arrangement has no effect |
 | A: inconclusive or open | The data do not settle it | that there is no effect |
-| B: confirmed | The response vanishes where the radial mass profiles agree, as expected from networks that follow that profile | proof of the cause, since length also changes where the mass sits and how many points lie near the arcs |
-| B: not confirmed | The response to long vortices was not shown to be within 15% of the short one | that the response persists. The estimates and intervals are reported without a further verdict |
+| B: confirmed | The long response is smaller in size than 15% of the short one, where the radial mass profiles agree, as expected from networks that follow that profile | that the response is exactly zero or within 0.1 logits, or proof of the cause, since length also changes where the mass sits and how many points lie near the arcs |
+| B: not confirmed | The long response was not shown to be smaller than 15% of the short one | that it exceeds the limit. This rule cannot tell a remaining response from too much uncertainty, so the estimates and intervals are reported without a further verdict |
+| B: not assessable | A positive response to short vortices was not established | that the networks have no response |
 
 Failed, inconclusive and unexpected outcomes are reported as fully as the others.
 
-**Secondary results, never promoted:** noiseless images, `smeared − twin`, the ridge, and the reference, exploratory and descriptive arms. No comparison *between* architectures is tested, because five seeds per arm cannot support one.
+**Secondary results, never promoted:** `real − smeared` in Study B for both length groups, noiseless images, `smeared − twin`, the ridge, and the reference, exploratory and descriptive arms. No comparison *between* architectures is tested, because five seeds per arm cannot support one.
 
 ## 8. What is already known
 
@@ -293,11 +300,11 @@ For the maintainer:
 
 1. **No correction across the two primary questions.** Neither draft nor the discussion sets one. This protocol gives each question its own 5% level and reports both. Is that right?
 2. **The details of the length rule.** The groups (L < 0.25″ and L ≥ 1.8″) and the test with 4 degrees of freedom come from the draft, but were not discussed one by one. Are they fine as the rule of a primary question?
-3. **"Not confirmed" is one outcome.** The rule does not separate "the response persists" from "too uncertain to say". Is reporting the estimates and intervals enough?
+3. **Should "not confirmed" be split?** The current rule does not separate a long response shown to exceed the 15% limit from a result that is too uncertain. May we also test the same limit in the opposite direction, with the same 5% level, standard error and 4 degrees of freedom? "Not confirmed" would then mean that the limit is exceeded, and the remaining cases would be "inconclusive". "Confirmed" and "not assessable" would stay as they are. This is a proposal only: unless you approve it, the rule in section 6 applies unchanged.
 
 Not methodological, but needed before the run:
 
-4. The scripts are on two branches and must be brought together. The length analysis prints only `real − twin` so far. The `real − smeared` and ridge values per length group must be added and tested on untrained networks.
+4. The scripts are on two branches and must be brought together. The length analysis prints only `real − twin` so far. The `real − smeared` and ridge values per length group must be added and tested on untrained networks, and its verdict text, which still says "vanishes", must match section 6.
 5. The checks of section 9 must be repeated on current `main`.
 
 ## 13. Limits of this study
