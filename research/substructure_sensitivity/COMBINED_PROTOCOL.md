@@ -139,7 +139,7 @@ For each limit both one-sided tests must pass, so the larger p-value counts.
 2. Its estimate is at least 0.1 logits in size.
 3. Its estimate is at least 15% of the estimated `real − twin`: `|real − smeared| ≥ 0.15 × |real − twin|`.
 
-Condition 3 was added at the maintainer's request on [1 January][M5]. With large logits, 0.1 logits can be a small part of the vortex response. Arms that meet 1 and 2 but not 3 fall to the rows below. An estimate of 0.1 logits or more cannot meet the absolute limit, so in practice they become "inconclusive".
+Condition 3 was added at the maintainer's request on [1 January][M5]. With large logits, 0.1 logits can be a small part of the vortex response. Arms that meet 1 and 2 but not 3 are read from the rows below: "small against the vortex response" if the relative limit is met, and otherwise "inconclusive". "Within 0.1 logits" is not possible for them, because an estimate of 0.1 logits or more cannot meet the absolute limit.
 
 If two rows fit, the arrangement-effect row comes before the ones below it.
 
@@ -305,7 +305,7 @@ python analyse.py DATA/main867_scores DATA/main867.json
 
 **Recorded with the results:** the approval comment, the commit, script hashes, package versions, hardware, failed lenses, raw logits, per-network values and all adjusted and unadjusted p-values. The simulator is the pinned environment of `sandbox/Dockerfile`.
 
-**Results go on a new page,** separate from the published ones. The published results of Phases 3 and 4 of #865 and of Phase 4 of #731 stay as they are. The run needs no training and takes about 20 minutes.
+**Results go on a new page,** separate from the published ones. The published results of Phases 3 and 4 of #865 and of Phase 4 of #731 stay as they are. The run needs no training. At the speeds measured in the checks it takes about an hour: 1,200 lenses are rendered and scored by 35 networks.
 
 ## 10. Checkpoints
 

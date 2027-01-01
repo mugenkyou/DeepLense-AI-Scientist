@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import gen_model1_distribution_shift as gen  # noqa: E402
 
 NAMESPACE, GROUPS = 867, 1200
-#: Every earlier use of the rule: #360 (1, 2), #865 (3, 865, 866, 8660), pilots here (8670).
-EARLIER = {1: 100, 2: 100, 3: 100, 865: 1000, 866: 2000, 8660: 160, 8670: 60}
+#: Every earlier use of the rule: #360 (1, 2), #865 (3, 865, 866, 8660), pilots of the two drafts (8670; 8680, 8681).
+EARLIER = {1: 100, 2: 100, 3: 100, 865: 1000, 866: 2000, 8660: 160, 8670: 60, 8680: 48, 8681: 48}
 STREAMS = ("lens", "source", "observation", "redraw")
 
 
