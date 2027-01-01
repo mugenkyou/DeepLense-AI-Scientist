@@ -1,11 +1,13 @@
 # Combined protocol for #865: architectures and vortex length
 
-**Status: draft for maintainer approval on [#865](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865). Nothing in it has been measured yet.**
+**Status: final text for the maintainer's second approval on [#865](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865). Nothing in it has been measured yet.**
 No trained network has been scored on the lenses of this study, and none will be before the maintainer's OK. Later changes go in the report as deviations.
 
-It joins two drafts, as agreed on [28 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8137352926) and requested on [31 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8263215478): the [cross-architecture draft][A] (`0c67ea1`) and the length test of the [smooth-twin draft][B] (`49887d7`). Limits, gates and rules are carried over unchanged. Section 11 gives the source of each choice, and section 12 lists what is still open.
+**The public protocol comment on #865 counts.** This file is the longer text behind it. The comment names the commit of this file and of the scripts, and gives the results of the checks in section 9. If the two differ, the comment decides.
 
-"Phase 3" and "Phase 4" below always mean the phases of #865, not Phase 4 of #731.
+It joins two drafts, as agreed on [28 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8137352926) and requested on [31 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8263215478): the [cross-architecture draft][A] (`0c67ea1`) and the length test of the [smooth-twin draft][B] (`49887d7`). It includes the changes the maintainer asked for on [1 January][M5]. Section 11 gives the source of each choice, and section 12 the answers to the earlier open points.
+
+**Two different "Phase 4"s.** In this text, "Phase 3" and "Phase 4" mean the phases of #865: angular response, and spatial coherence. The page `docs/model1_phase4_results` on `main` is Phase 4 of **#731**, "Cross-architecture robustness evaluation on Model I distribution shifts". It is always called "#731" here. Most of the checkpoints, the nominal confusion matrices and the accuracies come from it, but none of the contrasts in section 8 do.
 
 ## 1. Questions
 
@@ -77,19 +79,46 @@ Five training seeds (0 to 4) per arm. Files are identified by SHA-256 (section 1
 
 The expected numbers scale Phase 4's counts (778, 937 and 225 of 2,000) to 1,200 lenses. The real ones will be reported. Lenses with 0.25″ ≤ L < 1.8″ do not enter the length test.
 
-- **One run**, with no interim look and no extension.
+- **Scoring:** every network scores the lenses of all lengths once. The analysis then selects by L, as in the table. Lenses with L < 0.5″ never enter Study A.
+
+- **One run**, with no interim look and no extension. The scorer refuses an incomplete set of renders.
 - **Exclusions:** only a lens that fails to render. It is listed and not replaced. If more than 5% fail, the study stops. No lens is dropped because of its score.
 - **The studies are not independent.** They share the images, and the long vortices of Study B are also scored by the same five networks in Study A.
 
 ## 5. Study A: decision rule
 
-**Interval.** All five networks of an arm score the same lenses, so networks and lenses are crossed. One 95% interval covers both ([`crossed.py`][CROSSED]). In simulation it covered the truth 93 to 95% of the time.
+**Interval.** All five networks of an arm score the same lenses, so networks and lenses are crossed. One 95% interval covers both ([`crossed.py`](analysis/crossed.py)). In simulation it covered the truth 93 to 95% of the time.
+
+For a table of differences, 5 networks × n lenses, with mean M:
+
+- A = n × the variance of the 5 network means
+- B = 5 × the variance of the n lens means
+- E = the mean square of the interaction, with 4(n − 1) degrees of freedom
+- E\* = min(E, A, B), so that the variance never falls below what one factor alone implies
+
+```
+SE²  =  (A + B − E*) / (5n)
+df   =  (A + B − E*)² / (A²/4 + B²/(n − 1) + E*²/(4(n − 1))),  but at least 4
+95% interval  =  M ± t(0.975, df) × SE
+```
+
+Variances are sample variances (divided by 4, or by n − 1).
 
 **Three conditions per arm**
 
 1. **Gate:** the 95% interval of `real − twin` lies above 0. Otherwise the arm is *not assessable*: a positive response to the vortex was not established, so a small `real − smeared` could not be interpreted. This does not show that the network has no response.
 2. **Absolute limit:** `real − smeared` lies within ±0.1 logits (two one-sided tests, 5%).
 3. **Relative limit (15%):** `|real − smeared| < 0.15 × (real − twin)`, tested as two linear contrasts, so that no ratio is formed.
+
+**Tests.** Each contrast has its own M, SE and df, computed from its own 5 × n table with the formulas above. Every p-value comes from Student's t with that df.
+
+| Test | Statistics t | Level |
+|---|---|---|
+| Absolute limit | with M of `real − smeared`: (M + 0.1) / SE and (0.1 − M) / SE | each one-sided, 5% |
+| Relative limit | M₊ / SE₊ with M₊ of `(real − smeared) + 0.15 × (real − twin)`, and −M₋ / SE₋ with M₋ of `(real − smeared) − 0.15 × (real − twin)` | each one-sided, 5% |
+| Difference from 0 | M / SE of `real − smeared` | two-sided, 5% |
+
+For each limit both one-sided tests must pass, so the larger p-value counts.
 
 **Why 15%.** It is Phase 4's limit of 0.1 logits as a share of the vortex response there (0.1 of 0.689 is 14.5%). It keeps networks with larger logits comparable. On standard images, the logits of ResNet and C4 are about 1.7 and 2.2 times as spread as those of the Phase 4 networks ([data][SCALE]).
 
@@ -99,14 +128,22 @@ The expected numbers scale Phase 4's counts (778, 937 and 225 of 2,000) to 1,200
 |---|---|---|---|
 | fails | | | not assessable |
 | passes | met | met | **no meaningful arrangement effect** |
-| passes | any | not met, and differs from 0 with a mean of at least 0.1 in size | **arrangement effect** |
+| passes | any | not met, and all three conditions below hold | **arrangement effect** |
 | passes | not met | met | small against the vortex response, not shown to be within 0.1 logits |
 | passes | met | not met | within 0.1 logits, but not small against a weak response |
 | passes | not met | not met | inconclusive |
 
+**An arrangement effect needs all three:**
+
+1. `real − smeared` differs from 0 (two-sided, 5%, Holm-adjusted for ResNet and C4).
+2. Its estimate is at least 0.1 logits in size.
+3. Its estimate is at least 15% of the estimated `real − twin`: `|real − smeared| ≥ 0.15 × |real − twin|`.
+
+Condition 3 was added at the maintainer's request on [1 January][M5]. With large logits, 0.1 logits can be a small part of the vortex response. Arms that meet 1 and 2 but not 3 fall to the rows below. An estimate of 0.1 logits or more cannot meet the absolute limit, so in practice they become "inconclusive".
+
 If two rows fit, the arrangement-effect row comes before the ones below it.
 
-**What "arrangement effect" means.** A difference from 0 was detected, and its *estimated* size is at least 0.1 logits. It does not prove that the true effect exceeds 0.1 logits or 15% of the vortex response.
+**What "arrangement effect" means.** A difference from 0 was detected, and its *estimated* size is at least 0.1 logits and at least 15% of the estimated vortex response. It does not prove that the true effect exceeds 0.1 logits or 15% of the vortex response.
 
 **Answer to Study A**
 
@@ -119,23 +156,40 @@ If two rows fit, the arrangement-effect row comes before the ones below it.
 Let *short* and *long* be the mean `real − twin` of the two length groups, over the five networks.
 
 1. **Gate:** the 95% interval of *short* (networks and lenses crossed) lies above 0. Otherwise the test is *not assessable*: a positive response to short vortices was not established, which does not show that there is none.
-2. **Test:** `−0.15 × short < long < 0.15 × short`, as two one-sided tests at 5%, both of which must pass.
+2. **Is *long* within the limit?** `−0.15 × short < long < 0.15 × short`, as two one-sided tests at 5%, both of which must pass.
+3. **Is *long* beyond the limit?** The same two contrasts, mirrored: `long − 0.15 × short > 0` and `−long − 0.15 × short > 0`, each one-sided at 5%. One is enough.
 
-Each test uses the five per-network values of `long + 0.15 × short` or `0.15 × short − long`. Its variance is the variance between networks divided by 5, plus the lens variance of both groups. It has 4 degrees of freedom. The lens part is partly counted twice, which makes the test conservative ([`length_test`][LENGTH]).
+Each test uses the five per-network values x of `long + 0.15 × short`, or of `0.15 × short − long` ([`length_test`](analysis/analyse.py)):
 
-| Gate | Test | Verdict |
+```
+SE²  =  (variance of the five values) / 5  +  V_long / n_long  +  0.15² × V_short / n_short
+t    =  (mean of the five values) / SE,  with 4 degrees of freedom
+```
+
+V is the variance, over the lenses of a group, of the lens means over the five networks. The short lenses carry the weight 0.15² because *short* enters the contrast with the factor 0.15. The mirrored tests use −t, with the same SE and degrees of freedom. The lens part is partly counted twice, which makes the tests conservative. In the maintainer's [simulations][M5], "confirmed" was wrong in 1 to 3% of the studies with a true response exactly at the limit (up to 4% if the networks differ twice as much), and "above threshold" in at most 5%.
+
+| Gate | Tests | Verdict |
 |---|---|---|
 | fails | | not assessable |
-| passes | both pass | **confirmed: the response to long vortices is smaller in size than 15% of the response to short ones** |
-| passes | otherwise | not confirmed |
+| passes | both tests of step 2 pass | **confirmed: the response to long vortices is smaller in size than 15% of the response to short ones** |
+| passes | one test of step 3 passes | **above threshold: the response to long vortices exceeds 15% of the response to short ones**, and the report gives its sign |
+| passes | neither | inconclusive |
 
-**"Confirmed" does not mean exactly zero,** and not necessarily within Study A's 0.1 logits. With Phase 4's short response of +1.735, the limit would be about 0.26 logits.
+The outcomes exclude each other: "confirmed" needs both values of t clearly above 0, "above threshold" needs one of them clearly below 0.
+
+**Also reported:** the 95% interval of *long* itself and of *short* (crossed, section 5), the five per-network values, and the p-values of all tests.
+
+**"Confirmed" does not mean that the long response is zero,** and not necessarily within Study A's 0.1 logits. With Phase 4's short response of +1.735, the limit would be about 0.26 logits.
 
 This limit is relative to the response to *short vortices*, while the one in Study A is relative to each arm's own response at L ≥ 0.5″. The 0.1-logit limit is not part of Study B's rule.
 
 **`real − smeared`** is reported for both length groups as a descriptive comparison, without a verdict.
 
-**The two questions stay separate.** Study B is not in the Holm family, neither study's verdict can change the other's, and both are reported whatever they show. No correction is applied across the two (section 12, point 1).
+**The two questions stay separate.** Study B is not in the Holm family, neither study's verdict can change the other's, and both are reported whatever they show. Each has its own 5% level, with no correction across the two. So the report always gives both, and never a summary such as "at least one was confirmed".
+
+### Descriptive table by length
+
+`real − twin` and `real − smeared` are also shown for ResNet, C4, the 60-epoch CNN and the five reference networks in the length bins of section 8 (the last one open-ended), with crossed 95% intervals and per-network values. **This table is descriptive.** It has no test and no verdict, is not in the Holm family, and cannot change Study A or Study B.
 
 ## 7. What the outcomes would mean
 
@@ -146,12 +200,13 @@ This limit is relative to the response to *short vortices*, while the one in Stu
 | A: not assessable | A positive response to `real` against `twin` was not established | that the arm has no response, or that the arrangement has no effect |
 | A: inconclusive or open | The data do not settle it | that there is no effect |
 | B: confirmed | The long response is smaller in size than 15% of the short one, where the radial mass profiles agree, as expected from networks that follow that profile | that the response is exactly zero or within 0.1 logits, or proof of the cause, since length also changes where the mass sits and how many points lie near the arcs |
-| B: not confirmed | The long response was not shown to be smaller than 15% of the short one | that it exceeds the limit. This rule cannot tell a remaining response from too much uncertainty, so the estimates and intervals are reported without a further verdict |
+| B: above threshold | The long response is larger in size than 15% of the short one, with the sign given | that it is as large as the short one, or which feature of a long vortex causes it |
+| B: inconclusive | The data do not show on which side of the limit the long response lies | that it is small, or that it is large |
 | B: not assessable | A positive response to short vortices was not established | that the networks have no response |
 
 Failed, inconclusive and unexpected outcomes are reported as fully as the others.
 
-**Secondary results, never promoted:** `real − smeared` in Study B for both length groups, noiseless images, `smeared − twin`, the ridge, and the reference, exploratory and descriptive arms. No comparison *between* architectures is tested, because five seeds per arm cannot support one.
+**Secondary results, never promoted:** `real − smeared` in Study B for both length groups, the table by length, noiseless images, `smeared − twin`, the ridge, and the reference, exploratory and descriptive arms. No comparison *between* architectures is tested, because five seeds per arm cannot support one.
 
 ## 8. What is already known
 
@@ -199,7 +254,7 @@ Phases 3 and 4 use different hosts and scores, so their values cannot be compare
 | 1.2–1.8 | 175 | +0.227 [0.113, 0.341] | −0.065 [−0.103, −0.026] |
 | 1.8–3.1 | 225 | −0.033 [−0.070, 0.004] | −0.047 [−0.092, −0.003] |
 
-**The length split was chosen after seeing these scores.** Applied to them, Study B's rule gives long −0.033, short +1.735 and a ratio of −0.02. That checks the code and is not evidence. It is the reason for the test on new lenses.
+**The length split was chosen after seeing these scores.** Applied to them, Study B's rule gives long −0.033 [−0.070, 0.004], short +1.735 and a ratio of −0.02. That checks the code and is not evidence. It is the reason for the test on new lenses.
 
 ### Known about the other architectures
 
@@ -217,19 +272,40 @@ One architecture, five training seeds and one simulator. Both freezes were local
 
 ## 9. Checks and reproducibility
 
-**Before the run counts,** repeated at the commit used for the run:
+**Before the run,** at the exact commit used for it, and on a base of current `main`:
 
-1. Renders of 20 Phase 4 lenses are bit-identical to the stored ones.
+1. Renders of 20 Phase 4 lenses (namespace 866) are bit-identical to the stored ones.
 2. The loader reproduces the 35 nominal `benchmark_11cond` confusion matrices of [#731][R731].
 3. TF32 is off, and CPU and GPU logits differ by less than 0.005 on 30 images per network.
 4. Every checkpoint matches its SHA-256, or it is refused.
 5. The scorer refuses trained networks without the URL of the public protocol comment.
 
-The first three passed on 27 December ([renderer][PARITY], [loader][LOADER], [precision][PREC]), on a base of `main` at `2faba7a`. The generator and network code have changed on `main` since then, so the old passes do not count for the run.
+**If any check fails, nothing is scored.** The logs are kept, and the failure is posted on #865 first. Any later change to the scripts or to this file is a new commit, and all five checks are repeated there.
 
-**Recorded with the results:** the approval comment, the commit, script hashes, package versions, hardware, failed lenses, raw logits, per-network values and all adjusted and unadjusted p-values. The simulator is the pinned environment of `sandbox/Dockerfile`. Commands are in the reproduction notes of the [first][REPA] and [second][REPB] draft.
+The results of the checks are posted with the commit in the protocol comment. They are not written here, because that would change the commit they belong to. Checks 1 to 3 also passed on 27 December ([renderer][PARITY], [loader][LOADER], [precision][PREC]), but on `main` at `2faba7a`. The generator and network code have changed since, so those passes do not count.
 
-**Results go on a new page.** The published Phase 3 and 4 results stay as they are. The run needs no training and takes about 20 minutes.
+**Commands,** from `analysis/`. `DATA` is outside the repository and holds the unpacked releases as `v1/` and `v2/`. The two environments are those of the [first draft][REPA]. Renders must go to a new, empty folder, because existing files are not rendered again.
+
+```bash
+# simulator environment
+python render.py DATA/parity866 --namespace 866 --groups 20
+python render_nominal.py DATA/d1_nominal.npz
+
+# network environment, with PYTHONPATH=<repository>/src. Every check exits with an error if it fails.
+python check_render_parity.py DATA/parity866 <stored Phase 4 renders> DATA/render_parity.json      # check 1
+python validate_loader.py --data DATA --device cuda --out DATA/loader                              # checks 2 and 4
+python check_precision.py --data DATA --gpu DATA/loader.npz --out DATA/precision.json              # check 3
+python -m pytest ../tests                                                                          # rules, and check 5
+
+# the study, only after the maintainer's OK
+python render.py DATA/main867 --namespace 867 --groups 1200
+python score.py --renders DATA/main867 --data DATA --out DATA/main867_scores --protocol-url <comment URL>
+python analyse.py DATA/main867_scores DATA/main867.json
+```
+
+**Recorded with the results:** the approval comment, the commit, script hashes, package versions, hardware, failed lenses, raw logits, per-network values and all adjusted and unadjusted p-values. The simulator is the pinned environment of `sandbox/Dockerfile`.
+
+**Results go on a new page,** separate from the published ones. The published results of Phases 3 and 4 of #865 and of Phase 4 of #731 stay as they are. The run needs no training and takes about 20 minutes.
 
 ## 10. Checkpoints
 
@@ -293,19 +369,21 @@ From the releases [`v1.0.0-checkpoints`](https://github.com/ThatKJ/deeplense-rob
 | Length test as a second primary question with its own rule, on the images of Study A | Maintainer, [28 December][M3] |
 | Its groups, gate, 15% limit and test | [Smooth-twin draft][B], where it was a planned secondary test |
 | `real − smeared` beside both, matched control left out | Maintainer, [28][M3] and [31 December][M4] |
+| 15% condition for an arrangement effect, the written formulas, the interval of *long*, no scoring after a failed check, the comment counts | Maintainer, [1 January][M5] |
+| "Above threshold" and "inconclusive" instead of "not confirmed", own 5% level per study, groups and test of Study B, Holm for each of the three tests | proposed here, accepted on [1 January][M5] |
+| Table by length for the other networks | suggested as optional by the maintainer, [1 January][M5] |
 
-## 12. Open points
+## 12. Earlier open points
 
-For the maintainer:
+All were answered on [1 January][M5]. None is open.
 
-1. **No correction across the two primary questions.** Neither draft nor the discussion sets one. This protocol gives each question its own 5% level and reports both. Is that right?
-2. **The details of the length rule.** The groups (L < 0.25″ and L ≥ 1.8″) and the test with 4 degrees of freedom come from the draft, but were not discussed one by one. Are they fine as the rule of a primary question?
-3. **Should "not confirmed" be split?** The current rule does not separate a long response shown to exceed the 15% limit from a result that is too uncertain. May we also test the same limit in the opposite direction, with the same 5% level, standard error and 4 degrees of freedom? "Not confirmed" would then mean that the limit is exceeded, and the remaining cases would be "inconclusive". "Confirmed" and "not assessable" would stay as they are. This is a proposal only: unless you approve it, the rule in section 6 applies unchanged.
-
-Not methodological, but needed before the run:
-
-4. The scripts are on two branches and must be brought together. The length analysis prints only `real − twin` so far. The `real − smeared` and ridge values per length group must be added and tested on untrained networks, and its verdict text, which still says "vanishes", must match section 6.
-5. The checks of section 9 must be repeated on current `main`.
+| Point | Answer |
+|---|---|
+| No correction across the two primary questions | Yes, 5% each. Always report both |
+| Groups and test of Study B | Accepted. Also report the 95% interval of *long* |
+| Split "not confirmed" | Yes: "above threshold" and "inconclusive" (section 6) |
+| "Arrangement effect" before "inconclusive" | Yes, with the added 15% condition (section 5) |
+| Level of the relative tests, Holm per test, weight 0.15² | Accepted |
 
 ## 13. Limits of this study
 
@@ -314,19 +392,17 @@ Not methodological, but needed before the run:
 - In simulation, networks that behave exactly like the Phase 4 ones on their own logit scale would meet the absolute limit alone in only about 26% (ResNet) and 4% (C4) of studies. This is why the relative limit is there.
 - If other architectures vary more between seeds than the CNN does, "inconclusive" becomes more likely.
 - Seeds are disjoint from the training seeds, but the images themselves were not compared.
+- Study B uses the same five networks in which the length pattern was first observed. It tests whether the pattern reproduces on new lenses, not whether it generalises to new networks.
 - Nothing here is about real observations or the nature of dark matter.
 
 [A]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/PROTOCOL.md
 [B]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/49887d7ca309cfe354e65045c7608f3a0f5a2b9d/research/smooth_twin/PROTOCOL.md
 [SEEDS]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/results/seed_check.json
-[CROSSED]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/analysis/crossed.py
 [SCALE]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/results/blind_scale.json
 [PARITY]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/results/render_parity.json
 [LOADER]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/results/loader_validation_gpu.json
 [PREC]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/results/precision.json
 [REPA]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/0c67ea1120868fbf0b4cb6d5dd0bf9eb3293d7f0/research/cross_architecture/REPRODUCE.md
-[REPB]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/49887d7ca309cfe354e65045c7608f3a0f5a2b9d/research/smooth_twin/REPRODUCE.md
-[LENGTH]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/49887d7ca309cfe354e65045c7608f3a0f5a2b9d/research/smooth_twin/analysis/analyse.py
 [REAN]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/49887d7ca309cfe354e65045c7608f3a0f5a2b9d/research/smooth_twin/results/reanalysis.json
 [P3]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/e443c90e3f3c6cefa1ffd79de5875e24806ba0b7/docs/model1_phase3_angular_response/README.md
 [P4]: https://github.com/mugenkyou/DeepLense-AI-Scientist/blob/fee9a611f59b9839c9dec90273658a60bc55fe24/issue-865-research-submission/phase4_spatial_coherence/REPORT.md
@@ -336,3 +412,4 @@ Not methodological, but needed before the run:
 [M2]: https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8101599264
 [M3]: https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8137352926
 [M4]: https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8263215478
+[M5]: https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/865#issuecomment-8290827662
